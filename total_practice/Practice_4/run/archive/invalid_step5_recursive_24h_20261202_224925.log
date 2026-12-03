@@ -1,0 +1,29 @@
+2026-12-02 22:49:25,249 | INFO | Practice 4 - Step 5 recursive 24h run started
+2026-12-02 22:49:25,249 | INFO | Log file: /Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/docs/logs/step5_recursive_24h_20261202_224925.log
+2026-12-02 22:49:28,696 | INFO | VAR: lag=26, diff_columns=[], stable=True
+2026-12-02 22:49:32,502 | INFO | XGBoost fit on 24487 observed Train rows
+2026-12-02 22:49:35,039 | INFO | LSTM refit epoch=1 train_loss=0.419480
+2026-12-02 22:49:36,115 | INFO | LSTM refit epoch=2 train_loss=0.045201
+2026-12-02 22:49:37,173 | INFO | LSTM refit epoch=3 train_loss=0.033949
+2026-12-02 22:49:38,235 | INFO | LSTM refit epoch=4 train_loss=0.029107
+2026-12-02 22:49:39,294 | INFO | LSTM refit epoch=5 train_loss=0.024603
+2026-12-02 22:49:40,339 | INFO | LSTM refit epoch=6 train_loss=0.021686
+2026-12-02 22:49:41,381 | INFO | LSTM refit epoch=7 train_loss=0.019458
+2026-12-02 22:49:42,424 | INFO | LSTM refit epoch=8 train_loss=0.018389
+2026-12-02 22:49:43,465 | INFO | LSTM refit epoch=9 train_loss=0.017694
+2026-12-02 22:49:44,511 | INFO | LSTM refit epoch=10 train_loss=0.017188
+2026-12-02 22:49:45,575 | INFO | LSTM refit epoch=11 train_loss=0.016796
+2026-12-02 22:49:46,628 | INFO | LSTM refit epoch=12 train_loss=0.016495
+2026-12-02 22:49:46,630 | INFO | Recursive blocks: 217, horizon=24
+2026-12-02 22:49:49,093 | INFO | Finished block 25/217
+2026-12-02 22:49:51,569 | INFO | Finished block 50/217
+2026-12-02 22:49:54,130 | INFO | Finished block 75/217
+2026-12-02 22:49:56,801 | INFO | Finished block 100/217
+2026-12-02 22:49:59,366 | INFO | Finished block 125/217
+2026-12-02 22:50:01,888 | INFO | Finished block 150/217
+2026-12-02 22:50:04,487 | INFO | Finished block 175/217
+2026-12-02 22:50:07,109 | INFO | Finished block 200/217
+2026-12-02 22:50:08,910 | INFO | Finished block 217/217
+2026-12-02 22:50:09,064 | INFO | Recursive metrics: [{'Model': 'Persistence', 'MAE': 131720338.56520435, 'RMSE': 133440297.99830125, 'MAPE (%)': 99.97627283354312}, {'Model': 'LSTM', 'MAE': 131721018.16432628, 'RMSE': 133440629.16835672, 'MAPE (%)': 99.97707939712257}, {'Model': 'Seasonal Naive 24h', 'MAE': 131721923.86781572, 'RMSE': 133441531.3978764, 'MAPE (%)': 99.97778860622469}, {'Model': 'Seasonal Naive 168h', 'MAE': 131721924.26259297, 'RMSE': 133441547.64529203, 'MAPE (%)': 99.97777898156612}, {'Model': 'XGBoost', 'MAE': 131722006.64415796, 'RMSE': 133441567.51199, 'MAPE (%)': 99.97788238050178}, {'Model': 'VAR', 'MAE': 131722166.78531517, 'RMSE': 133441779.69586761, 'MAPE (%)': 99.97796936150947}]
+2026-12-02 22:50:09,064 | INFO | Saved outputs under /Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/outputs/step5
+2026-12-02 22:50:09,064 | INFO | Step 5 recursive 24h run finished

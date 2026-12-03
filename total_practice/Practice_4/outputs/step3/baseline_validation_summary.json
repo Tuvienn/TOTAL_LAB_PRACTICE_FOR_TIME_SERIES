@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "test_metrics_calculated": false,
+  "validation_rows": 5260,
+  "observed_validation_targets": 5258,
+  "metrics": [
+    {
+      "Model": "Persistence",
+      "lag_hours": 1,
+      "MAE": 1115.522061620388,
+      "RMSE": 1507.1774905492246,
+      "MAPE (%)": 3.9112019602676766
+    },
+    {
+      "Model": "Seasonal Naive 24h",
+      "lag_hours": 24,
+      "MAE": 2429.4941042221376,
+      "RMSE": 3507.532569720928,
+      "MAPE (%)": 8.434164590530523
+    },
+    {
+      "Model": "Seasonal Naive 168h",
+      "lag_hours": 168,
+      "MAE": 2571.872004564473,
+      "RMSE": 3663.1848122910233,
+      "MAPE (%)": 8.86788713870561
+    }
+  ],
+  "log_file": "/Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/run/final/validation_baselines_20261202_194100.log"
+}

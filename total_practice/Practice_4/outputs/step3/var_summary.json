@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "train_rows": 24544,
+  "validation_rows": 5260,
+  "test_rows": 5260,
+  "test_metrics_calculated": false,
+  "diff_columns": [],
+  "selected_lag_bic": 26,
+  "aic": -12.308511016352671,
+  "bic": -12.16963311502813,
+  "stable": true,
+  "validation_metrics": {
+    "MAE": 443.7907560324636,
+    "RMSE": 731.915639551155,
+    "MAPE (%)": 1.5764449376123295
+  },
+  "log_file": "/Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/run/final/step3_var_20261202_193809.log",
+  "scaler_fit_rows": 24544,
+  "scaler_mean_load": 28551.83376792699,
+  "scaler_scale_load": 4536.41417063446,
+  "candidate_lags_bic": {
+    "aic": "48",
+    "bic": "26",
+    "hqic": "35",
+    "fpe": "48"
+  }
+}

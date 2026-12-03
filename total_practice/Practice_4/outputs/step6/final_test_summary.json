@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "selection_source": "Validation only; XGBoost selected before Test",
+  "refit_data": "Train + Validation",
+  "test_used_once": true,
+  "weather_policy": "seasonal_naive_24h_shared_for_recursive_VAR_XGBoost_LSTM",
+  "fixed_configuration": {
+    "var_lag": 26,
+    "var_diff_columns": [],
+    "xgboost": {
+      "max_depth": 7,
+      "n_estimators": 997
+    },
+    "lstm_epochs": 12
+  },
+  "log_file": "/Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/run/final/step6_final_test_20261202_232527.log",
+  "one_step_metrics": [
+    {
+      "Model": "XGBoost",
+      "n": 5258,
+      "MAE": 272.34264944171565,
+      "RMSE": 429.88538566290123,
+      "MAPE (%)": 0.9509806075208244
+    },
+    {
+      "Model": "LSTM",
+      "n": 5258,
+      "MAE": 376.9480907153291,
+      "RMSE": 545.987685766687,
+      "MAPE (%)": 1.3120262584469427
+    },
+    {
+      "Model": "VAR",
+      "n": 5258,
+      "MAE": 418.34402915660445,
+      "RMSE": 639.5507919378897,
+      "MAPE (%)": 1.489550913993726
+    },
+    {
+      "Model": "Persistence",
+      "n": 5258,
+      "MAE": 1046.0581970330925,
+      "RMSE": 1383.9743706360337,
+      "MAPE (%)": 3.6884767881820024
+    },
+    {
+      "Model": "Seasonal Naive 24h",
+      "n": 5258,
+      "MAE": 2530.8309243058197,
+      "RMSE": 3618.5984512551818,
+      "MAPE (%)": 8.75747598347671
+    },
+    {
+      "Model": "Seasonal Naive 168h",
+      "n": 5258,
+      "MAE": 2588.304488398631,
+      "RMSE": 3818.198836204807,
+      "MAPE (%)": 8.954539338940213
+    }
+  ],
+  "recursive_24h_metrics": [
+    {
+      "Model": "XGBoost",
+      "n": 5208,
+      "MAE": 1771.9537441844661,
+      "RMSE": 2548.7909834081593,
+      "MAPE (%)": 6.16778625031772
+    },
+    {
+      "Model": "LSTM",
+      "n": 5208,
+      "MAE": 2093.0364752635796,
+      "RMSE": 2835.6929109019993,
+      "MAPE (%)": 7.2516483571518995
+    },
+    {
+      "Model": "VAR",
+      "n": 5208,
+      "MAE": 2215.9722089917987,
+      "RMSE": 2925.0741934455777,
+      "MAPE (%)": 7.708018096795375
+    },
+    {
+      "Model": "Seasonal Naive 24h",
+      "n": 5208,
+      "MAE": 2503.790514592934,
+      "RMSE": 3585.9016522969837,
+      "MAPE (%)": 8.676608846462543
+    },
+    {
+      "Model": "Seasonal Naive 168h",
+      "n": 5208,
+      "MAE": 2583.7692012288785,
+      "RMSE": 3815.21042632752,
+      "MAPE (%)": 8.943884990036
+    },
+    {
+      "Model": "Persistence",
+      "n": 5208,
+      "MAE": 4624.914170506912,
+      "RMSE": 5798.878680953173,
+      "MAPE (%)": 17.568684457567027
+    }
+  ],
+  "metric_policy": {
+    "one_step": "Only rows with load_observed=True are scored; forward-filled load is input only.",
+    "recursive_24h": "Only 24-hour blocks with observed load targets are scored."
+  },
+  "metrics_recalculated_from_saved_forecasts": true
+}

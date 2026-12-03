@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "test_metrics_calculated": false,
+  "protocol": "recursive_24h_non_overlapping_validation_blocks",
+  "weather_policy": "seasonal_naive_24h_shared_for_VAR_XGBoost_LSTM",
+  "origins": 217,
+  "horizon": 24,
+  "var_lag_bic": 26,
+  "var_diff_columns": [],
+  "xgboost": {
+    "max_depth": 7,
+    "n_estimators": 997
+  },
+  "lstm_epochs": 12,
+  "log_file": "/Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/run/final/step5_recursive_24h_20261202_230014.log",
+  "metrics": [
+    {
+      "Model": "XGBoost",
+      "MAE": 1630.2400666257972,
+      "RMSE": 2542.436168405012,
+      "MAPE (%)": 5.765817105349297
+    },
+    {
+      "Model": "VAR",
+      "MAE": 1839.5452315100497,
+      "RMSE": 2611.240383134282,
+      "MAPE (%)": 6.436173341838611
+    },
+    {
+      "Model": "LSTM",
+      "MAE": 1913.876579064192,
+      "RMSE": 2926.2023110336418,
+      "MAPE (%)": 7.120475195128657
+    },
+    {
+      "Model": "Seasonal Naive 24h",
+      "MAE": 2438.8312211981565,
+      "RMSE": 3519.7162691068384,
+      "MAPE (%)": 8.466778982270666
+    },
+    {
+      "Model": "Seasonal Naive 168h",
+      "MAE": 2572.6749231950844,
+      "RMSE": 3666.8742145822725,
+      "MAPE (%)": 8.878432367851811
+    },
+    {
+      "Model": "Persistence",
+      "MAE": 3772.4429723502303,
+      "RMSE": 4981.9105373298835,
+      "MAPE (%)": 14.210847058715057
+    }
+  ]
+}

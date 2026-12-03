@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "test_metrics_calculated": false,
+  "xgboost_best": {
+    "max_depth": 7,
+    "n_estimators": 1000,
+    "best_iteration": 996,
+    "MAE": 295.7310905486798,
+    "RMSE": 496.09591383766036,
+    "MAPE (%)": 1.0383027496736368
+  },
+  "lstm_validation_metrics": {
+    "MAE": 396.3392129723673,
+    "RMSE": 605.5441501946268,
+    "MAPE (%)": 1.394403451007686
+  },
+  "log_file": "/Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/run/final/step4_ml_20261202_193030.log",
+  "feature_count": 99,
+  "lstm_window_hours": 24,
+  "lstm_architecture": "LSTM(64) -> LSTM(32) -> Dense(1)"
+}

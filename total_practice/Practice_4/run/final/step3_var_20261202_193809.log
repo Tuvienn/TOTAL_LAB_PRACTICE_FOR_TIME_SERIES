@@ -1,0 +1,15 @@
+2026-12-02 19:38:09,178 | INFO | Practice 4 - Step 3 VAR run started
+2026-12-02 19:38:09,178 | INFO | Project root: /Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4
+2026-12-02 19:38:09,178 | INFO | Log file: /Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/docs/logs/step3_var_20261202_193809.log
+2026-12-02 19:38:09,211 | INFO | Split sizes: train=24544 validation=5260 test=5260
+2026-12-02 19:38:09,211 | INFO | Test is loaded only for split-size validation; no Test metric is calculated
+2026-12-02 19:38:09,567 | INFO | ADF load: statistic=-19.675511 p=0 stationary=True
+2026-12-02 19:38:09,874 | INFO | ADF temperature: statistic=-4.617997 p=0.000119655 stationary=True
+2026-12-02 19:38:10,186 | INFO | ADF humidity: statistic=-6.672654 p=4.54666e-09 stationary=True
+2026-12-02 19:38:10,503 | INFO | ADF wind_speed: statistic=-13.362136 p=5.40161e-25 stationary=True
+2026-12-02 19:38:12,420 | INFO | VAR fit: observations=24544 lag=26 AIC=-12.308511 BIC=-12.169633
+2026-12-02 19:38:12,425 | INFO | VAR stability: True
+2026-12-02 19:38:16,369 | INFO | Generated 5260 one-step Validation forecasts
+2026-12-02 19:38:16,388 | INFO | Validation metrics: {'MAE': 443.7907560324636, 'RMSE': 731.915639551155, 'MAPE (%)': 1.5764449376123295}
+2026-12-02 19:38:16,389 | INFO | Saved outputs under /Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/outputs/step3
+2026-12-02 19:38:16,389 | INFO | Step 3 VAR run finished

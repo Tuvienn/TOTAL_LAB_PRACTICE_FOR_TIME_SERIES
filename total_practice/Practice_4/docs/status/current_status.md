@@ -1,30 +1,19 @@
 # Current Status — Practice 4
 
-Trạng thái dự án: `NOTEBOOK_EXECUTED_AND_REPORTED`.
+Trạng thái dự án: `FINALIZED`.
 
 ## Dataset và provenance
 
-Bộ dữ liệu được chọn là **Hourly energy demand, generation and weather**.
-Notebook sử dụng canonical processed file:
+- Canonical file: `datasets/processed/electricity_load_weather_hourly.csv`.
+- Nguồn: [Energy Consumption, Generation, Prices and Weather (Kaggle)](https://www.kaggle.com/datasets/nicholasjhana/energy-consumption-generation-prices-and-weather).
+- Weather được lọc cho Madrid và ghép với load theo giờ.
+- Dữ liệu có 35.064 dòng, từ `2014-12-31 23:00 UTC` đến
+  `2018-12-31 22:00 UTC`; không có timestamp trùng hoặc khoảng thời gian bất
+  thường.
+- Có 36 target `load` thiếu; weather đầy đủ. Input dùng forward-fill từ quá
+  khứ, còn target thiếu gốc bị loại khỏi metric.
 
-```text
-datasets/processed/electricity_load_weather_hourly.csv
-```
-
-Thông tin audit read-only của processed dataset:
-
-| Thuộc tính | Giá trị |
-|---|---:|
-| Số dòng | 35.064 |
-| Số cột | 5 |
-| Khoảng thời gian | 2014-12-31 23:00 UTC → 2018-12-31 22:00 UTC |
-| Tần suất | Hourly, không có khoảng lệch |
-| Missing values | 36 missing `load` targets; weather inputs complete |
-| Duplicate timestamps | 0 |
-| Cột | `time`, `load`, `temperature`, `humidity`, `wind_speed` |
-| SHA-256 processed file | `9dd198be2b630b75bb679d8c7b3cb6fe1c655638114b81cf655fc5576ade3e6f` |
-
-Raw source checksums được ghi nhận để truy xuất:
+Checksum raw để truy xuất:
 
 ```text
 datasets/raw/energy_dataset.csv
@@ -34,35 +23,30 @@ datasets/raw/weather_features.csv
 3566c3c21179d4fc6691eec6d37a6cfe8fe6a4d9e097f95e4fda4a29dc683b18
 ```
 
-Canonical processed dataset giữ nguyên 36 missing `load` targets. Notebook chỉ
-forward-fill `load` theo quá khứ cho input; các mốc có target gốc bị thiếu được
-đánh dấu và loại khỏi validation/test metrics. Duplicate timestamp và interval
-bất thường không được tự động sửa.
+## Protocol đã chốt
 
-## Đã triển khai và kiểm chứng
+- Train/Validation/Test lần lượt có 24.544, 5.260 và 5.260 dòng.
+- Validation chọn cấu hình; Test chỉ được dùng sau khi cấu hình đã khóa.
+- One-step cập nhật lịch sử bằng giá trị đã quan sát sau mỗi dự báo.
+- Recursive 24h đưa load dự báo vào lịch sử và dùng weather seasonal-naive 24h
+  chung cho cả ba model.
+- XGBoost được chọn từ Validation, sau đó refit trên Train + Validation trước
+  khi chạy Test.
 
-- `notebooks/practice4.ipynb` đã được gắn nhãn Phase 1–10.
-- Project root và các đường dẫn dataset/log/results không còn phụ thuộc vào thư mục khởi chạy.
-- Các cell cài package `%pip install` đã được loại khỏi notebook.
-- Data-quality audit đã được thêm vào Phase 1.
-- Protocol recursive rolling one-step-ahead cho VAR, XGBoost và LSTM đã được triển khai trong Phase 9; prediction được append vào history và không retrain sau mỗi bước.
-- Notebook đã chạy lại trên môi trường macOS hiện tại bằng kernel Practice 4.
-- 49/49 code cells thực thi, không có execution error.
-- Log hiện tại: `docs/logs/practice4.log`.
-- Kết quả hiện tại: `results/model_evaluation.csv`, `results/model_evaluation.xlsx` và các model summaries.
+## Kết quả Test cuối
 
-## Kết quả chạy hiện tại
+| Protocol | Model tốt nhất | MAE | RMSE | MAPE | Số target |
+|---|---|---:|---:|---:|---:|
+| One-step | XGBoost | 272.343 | 429.885 | 0.951% | 5.258 |
+| Recursive 24h | XGBoost | 1771.954 | 2548.791 | 6.168% | 5.208 |
 
-- VAR Test RMSE: `4614.2743`
-- XGBoost Test RMSE: `3664.4820`
-- LSTM Test RMSE: `4855.8257`
-- XGBoost đang đứng đầu theo Test RMSE trong lần chạy hiện tại; LSTM đứng đầu Validation RMSE.
+## Nơi kiểm chứng
 
-Baseline Naive/Seasonal Naive không nằm trong scope bắt buộc của lần triển khai này.
+- Notebook: `notebooks/practice4.ipynb`.
+- Test metrics: `outputs/step6/`.
+- Validation metrics: `outputs/step3/`, `outputs/step4/`, `outputs/step5/`.
+- Log được dùng: `run/final/`; giải thích tại `run/README.md`.
+- Tóm tắt cho người đọc: `docs/FINAL_SUMMARY.md`.
 
-## Final report
-
-Sáu câu hỏi phân tích của đề đã được trả lời trong notebook và được tổng hợp tại
-<a href="../results/phase_10_final_report.md" style="color:#1f6feb;">Phase 10 — Results và Final Report</a>.
-
-Baseline Naive/Seasonal Naive chỉ bổ sung khi phạm vi yêu cầu.
+Thư mục `archive/` giữ output và dashboard từ pipeline notebook cũ. Chúng chỉ
+phục vụ truy vết, không được dùng cho bảng, biểu đồ hoặc kết luận cuối.

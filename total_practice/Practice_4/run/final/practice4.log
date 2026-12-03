@@ -1,0 +1,62 @@
+2026-12-03 17:02:39 | INFO     | Khởi tạo hệ thống logging thành công.
+2026-12-03 17:02:39 | INFO     | Log file: /Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/run/final/practice4.log
+2026-12-03 17:02:40 | WARNING  | Canonical dataset giữ nguyên 36 missing load target; notebook sẽ dùng xử lý causal past-only cho input và loại target thiếu khỏi metrics.
+2026-12-03 17:02:40 | INFO     | Processed data quality summary:
+ Rows  Columns  Duplicate timestamps  Missing values  Missing load targets  Unexpected intervals                     Start                       End
+35064        5                     0              36                    36                     0 2014-12-31 23:00:00+00:00 2018-12-31 22:00:00+00:00
+2026-12-03 17:02:40 | INFO     | Causal load treatment: forward-fill past-only; missing targets excluded from metrics: 36
+2026-12-03 17:02:40 | INFO     | Hoàn thành chia dữ liệu theo thời gian.
+2026-12-03 17:02:40 | INFO     | Train: 24544 | Validation: 5260 | Test: 5260
+2026-12-03 17:02:40 | INFO     | Missing load targets by split | Train: 32 | Validation: 2 | Test: 2
+2026-12-03 17:02:40 | INFO     | Khởi tạo cấu hình hiển thị biểu đồ thành công.
+2026-12-03 17:02:40 | INFO     | Bắt đầu đọc dữ liệu từ: /Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_4/datasets/processed/electricity_load_weather_hourly.csv
+2026-12-03 17:02:40 | INFO     | Đọc dữ liệu thành công.
+2026-12-03 17:02:40 | INFO     | Kích thước ban đầu: 35064 dòng x 5 cột
+2026-12-03 17:02:40 | INFO     | Chuyển đổi cột time sang datetime thành công.
+2026-12-03 17:02:40 | INFO     | Khoảng thời gian dữ liệu: 2014-12-31 23:00:00+00:00 -> 2018-12-31 22:00:00+00:00
+2026-12-03 17:02:40 | INFO     | Danh sách cột dữ liệu:
+2026-12-03 17:02:40 | INFO     | ['time', 'load', 'temperature', 'humidity', 'wind_speed']
+2026-12-03 17:02:40 | INFO     | Số lượng giá trị thiếu trên raw Train trước causal treatment:
+2026-12-03 17:02:40 | INFO     | time            0
+load           32
+temperature     0
+humidity        0
+wind_speed      0
+2026-12-03 17:02:40 | INFO     | Phân bố bước nhảy thời gian trên Train:
+2026-12-03 17:02:40 | INFO     | time
+0 days 01:00:00    24543
+2026-12-03 17:02:40 | INFO     | Thống kê mô tả các biến số trên Train:
+2026-12-03 17:02:40 | INFO     |                count      mean      std       min       25%       50%       75%       max
+load         24544.0  28551.83  4536.51  18041.00  24676.00  28811.50  31978.00  41015.00
+temperature  24544.0     15.74     9.45     -9.02      8.56     14.51     22.57     40.18
+humidity     24544.0     56.74    24.96      0.00     35.00     57.00     79.00    100.00
+wind_speed   24544.0      2.46     1.99      0.00      1.00      2.00      3.00     18.00
+2026-12-03 17:02:40 | INFO     | Hoàn thành bước khám phá tổng quan dữ liệu.
+2026-12-03 17:02:40 | INFO     | Bảng kiểm tra Missing Values trên Train:
+             Missing Count  Missing (%)
+time                     0       0.0000
+load                    32       0.1304
+temperature              0       0.0000
+humidity                 0       0.0000
+wind_speed               0       0.0000
+2026-12-03 17:02:40 | INFO     | Train | Số dòng trùng lặp hoàn toàn: 0 | Số mốc thời gian trùng lặp: 0
+2026-12-03 17:02:40 | WARNING  | Phát hiện 2 điểm nghi ngờ lỗi cảm biến (temperature == 0 & humidity == 0):
+                          time     load  temperature  humidity  wind_speed
+2116 2015-03-30 03:00:00+00:00  21335.0          0.0       0.0         1.0
+2124 2015-03-30 11:00:00+00:00  31578.0          0.0       0.0         3.0
+2026-12-03 17:02:40 | INFO     | Train | Biến load        | IQR Bounds=[13723.00, 42931.00] | Low=0, High=0 (0.00%)
+2026-12-03 17:02:40 | INFO     | Train | Biến temperature | IQR Bounds=[-12.44, 43.58] | Low=0, High=0 (0.00%)
+2026-12-03 17:02:40 | INFO     | Train | Biến humidity    | IQR Bounds=[-31.00, 145.00] | Low=0, High=0 (0.00%)
+2026-12-03 17:02:40 | INFO     | Train | Biến wind_speed  | IQR Bounds=[-2.00, 6.00] | Low=0, High=1232 (5.02%)
+2026-12-03 17:02:41 | INFO     | Ma trận tương quan Pearson:
+              load  temperature  humidity  wind_speed
+load         1.000        0.214    -0.195       0.094
+temperature  0.214        1.000    -0.804       0.097
+humidity    -0.195       -0.804     1.000      -0.143
+wind_speed   0.094        0.097    -0.143       1.000
+2026-12-03 17:02:41 | INFO     | Hoàn thành Correlation Matrix.
+2026-12-03 17:02:41 | INFO     | Hoàn thành chuẩn hóa dữ liệu bằng StandardScaler.
+2026-12-03 17:02:41 | INFO     | Kiểm tra dữ liệu sau Preprocessing thành công.
+2026-12-03 17:02:41 | INFO     | Hoàn thành tạo Lag Window cho LSTM.
+2026-12-03 17:02:41 | INFO     | Hoàn thành tạo Lag và Rolling Features cho XGBoost.
+2026-12-03 17:02:41 | INFO     | Hoàn thành kiểm tra Feature Engineering.
