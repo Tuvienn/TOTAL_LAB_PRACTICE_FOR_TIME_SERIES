@@ -10,9 +10,9 @@ Dataset: Monthly Retail Sales
 Input: Original training series from Exercise 1
 Significance level: 0.05
 Model training required: NO
-Specification status: CONFIRMED
+Specification status: APPROVED
 Execution state owner: docs/status/current_status.md
-Execution evidence: docs/logs/exercise_02_execution.md
+Execution evidence: runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
 ## 2. Objective
@@ -82,8 +82,8 @@ Forecast generation: NO
 ## 7. Expected Outputs
 
 ```text
-outputs/results/adf_original_series.csv
-outputs/results/adf_original_critical_values.csv
+notebooks/Practice_2_Exercise.ipynb (E02 ADF summary & critical values)
+runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
 Result tối thiểu phải có:
@@ -99,7 +99,7 @@ stationarity decision
 
 Narrative output phải trả lời đúng ba câu hỏi của đề.
 
-Execution result phải được truy vết qua `docs/logs/exercise_02_execution.md` và
+Execution result phải được truy vết qua `runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log` và
 `docs/status/current_status.md`; specification này không thay thế execution evidence.
 
 ## 8. Interpretation Questions
@@ -135,7 +135,7 @@ Phải dừng nếu Exercise 1 chưa có validated training series, test leakage
 ADF input không đúng original series, ADF computation fail, output thiếu thông tin
 cần thiết, significance level cần đổi ngoài specification hoặc dependency/scope cần mở rộng.
 
-Khi dừng: `STOP → document issue → explain impact → propose next action → chờ xác nhận`.
+Khi dừng: `STOP → document issue → explain impact → propose next action → wait for approval`.
 
 ## 11. Completion Condition
 

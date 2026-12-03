@@ -6,19 +6,21 @@ build-backend = "setuptools.build_meta"
 name = "time-series-practice-2"
 version = "0.1.0"
 description = "Project scaffold for Time Series Practice 2"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
-    "matplotlib>=3.9,<4",
-    "numpy>=2.0,<3",
-    "pandas>=2.2,<4",
-    "statsmodels>=0.14,<0.16",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "statsmodels>=0.14",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "ipykernel>=6.29,<8",
-    "nbconvert>=7,<8",
-    "pytest>=8,<10",
+    "ipykernel>=6.29",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "pytest>=8.0",
 ]
 
 [tool.setuptools.packages.find]

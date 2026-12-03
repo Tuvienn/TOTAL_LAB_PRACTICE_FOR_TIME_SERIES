@@ -1,29 +1,12 @@
-# E04 — ACF/PACF và ARIMA candidates
+# E04 — ACF/PACF và model candidates
 
-## Kết luận hiện tại
+ACF/PACF được tính trên log(train) sau sai phân bậc 1, với 36 lags.
 
-ACF và PACF đã được tính trên đúng log-first-difference training series gồm 162
-observations, với tối đa 36 lag, confidence level 95% và PACF method `ywm`.
+- ACF ngắn hạn nổi bật tại lag 1, gợi ý q = 1.
+- PACF gợi ý p = 1 hoặc p = 2.
+- Các đỉnh ACF tại lag 12, 24 và 36 cho thấy mùa vụ 12 tháng còn mạnh.
 
-Các candidates hiện chỉ là provisional handoff cho E05:
+E05 vì vậy so sánh ARIMA(1,1,1), ARIMA(2,1,1) và SARIMA(1,1,1)(0,1,1,12), với seasonal-naive làm baseline.
 
-```text
-ARIMA(1,1,1)
-ARIMA(1,1,0)
-ARIMA(0,1,1)
-```
-
-SARIMA được dành cho E06 trên Dataset 2/AirPassengers, không phải candidate
-formal của E05 core.
-
-## Trạng thái
-
-`Đã xác nhận và kiểm tra`. E04 bàn giao candidates, không tự chọn final model.
-
-Không chọn model cuối cùng chỉ từ một spike ACF/PACF hoặc chỉ từ AIC/BIC.
-
-## Evidence
-
-- <a href="../logs/exercise_04_execution.md" style="color:#1f6feb;">Execution evidence E04</a>
-- <a href="../../outputs/figures/03_acf_pacf_log_first_differenced.png" style="color:#1f6feb;">ACF/PACF figure</a>
-- <a href="../../notebooks/Practice_2_Exercise.ipynb" style="color:#1f6feb;">Notebook core</a>
+- [Figure ACF/PACF](../../runs/2026-12-04_core_e01_e05/figures/03_acf_pacf_log_first_differenced.png)
+- [Notebook log](../../runs/2026-12-04_core_e01_e05/Practice_2_Exercise.log)

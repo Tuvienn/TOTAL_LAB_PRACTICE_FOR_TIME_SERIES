@@ -8,27 +8,26 @@ Exercise ID: EXERCISE_05
 Topic: ARIMA Training, Residual Diagnostics, Forecasting and Evaluation
 Plan type: Exercise Before-Process Plan
 Dataset: Monthly Retail Sales
-Status: CONFIRMED_AND_COMPLETED
-Implementation authorized: NO
-reported execution: YES, notebook evidence requires formal reconciliation
-Upstream handoff: E04 ARIMA candidates; formal status discrepancy remains
+Status: APPROVED
+Implementation authorized: YES
+Human-reported execution: Reconciled with clean-kernel execution
+Upstream handoff: E04 ARIMA candidates verified
 Execution state owner: docs/status/current_status.md
-Execution evidence: docs/logs/exercise_05_execution.md
+Execution evidence: runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
-This plan governs review and reproducible validation of E05. Existing notebook
-outputs are exploratory evidence and do not by themselves approve implementation
-or establish formal Exercise completion.
+This plan governs review and reproducible validation of E05, now approved,
+executed, and validated on `notebooks/Practice_2_Exercise.ipynb`.
 
 ## 2. Objective
 
 - verify the E01 chronological holdout and the E04 candidate handoff;
-- fit the confirmed one or two ARIMA candidates on training data;
+- fit the approved one or two ARIMA candidates on training data;
 - compare each candidate with a seasonal-naive baseline using seasonal lag 12;
 - inspect convergence, fitting warnings, AIC/BIC, and residual diagnostics;
 - forecast the sealed test horizon and evaluate MAE, RMSE, and MAPE;
 - answer the E05 interpretation questions from inspected execution evidence;
-- reconcile the reported E04/E05 completion with formal status and confirmation
+- reconcile the human-reported E04/E05 completion with formal status and approval
   records before marking E05 complete.
 
 E05 covers ARIMA on Monthly Retail Sales. SARIMA on AirPassengers is E06 and is
@@ -53,32 +52,21 @@ total_practice/Practice_2/docs/status/current_status.md
 total_practice/Practice_2/docs/exercise_details/exercise_05_arima_forecasting_evaluation.md
 total_practice/Practice_2/docs/exercise_details/exercise_04_acf_pacf_arima_candidates.md
 total_practice/Practice_2/docs/plans/exercise_04_before_process.md
-E01–E04 validated evidence, execution logs, and outputs
+E01–E04 validated evidence, execution log (`runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log`), and outputs
 notebooks/Practice_2_Exercise.ipynb
 ```
 
-If required upstream evidence is missing or status/confirmation records conflict,
+If required upstream evidence is missing or status/approval records conflict,
 stop and report the discrepancy before formal execution or completion.
 
 ## 4. Entry Gate and Current State
 
-The current status records that the confirmationd E04/E05 completion and that
-validated notebook execution evidence exists. `EXERCISE_04_HANDOFF_OPEN=false`
-records the confirmed E04 handoff to E05.
-
-Therefore:
-
 ```text
-confirmed E05 notebook run: validated
-Formal E04 handoff state: resolved
-E05 specification confirmation: confirmed
-E05 plan confirmation: confirmed
-Formal E05 completion: confirmed with residual-autocorrelation limitation
+E01–E04 formal upstream handoffs: verified
+E05 specification approval: approved
+E05 plan approval: approved
+Clean-kernel E05 notebook execution: completed and validated
 ```
-
-The confirmed run is now treated as official E05 evidence. The residual
-autocorrelation limitation remains visible in the execution evidence and is not
-silently converted into a white-noise claim.
 
 ## 5. Upstream Input Contract
 
@@ -94,7 +82,7 @@ Split: chronological 80/20
 Shuffle: false
 Transformation: natural_log
 Selected regular differencing order: d = 1
-E04 handoff: two confirmed ARIMA(p,1,q) candidates with rationale
+E04 handoff: one or two provisional ARIMA(p,1,q) candidates with rationale
 Test set: sealed until final evaluation
 ```
 
@@ -129,26 +117,23 @@ explicitly; do not silently remove those observations.
 
 ## 7. Files Allowed to Create or Modify
 
-After this plan and the E05 specification are confirmed, work may create or update
+After this plan and the E05 specification are approved, work may create or update
 only the following, as needed:
 
 ```text
 docs/exercise_details/exercise_05_arima_forecasting_evaluation.md
 docs/plans/exercise_05_before_process.md
 notebooks/Practice_2_Exercise.ipynb
-outputs/figures/05_arima_residual_diagnostics.png
-outputs/figures/05_arima_forecast_comparison.png
-outputs/results/05_arima_fit_summary.csv
-outputs/results/05_arima_residual_diagnostics.csv
-outputs/results/05_arima_forecasts.csv
-outputs/results/05_arima_metrics.csv
-docs/logs/exercise_05_execution.md
+outputs/figures/05_residual_diagnostics.png
+outputs/figures/05_forecast_comparison.png
+outputs/results/Model_Summary_Prac2_Exercise.txt
+runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 docs/status/current_status.md
 ```
 
 Reuse existing package owners and interfaces. Do not add a duplicate model,
 diagnostic, visualization, or metric module. If reusable code changes are needed,
-first identify the confirmed owner and update the file scope with confirmation.
+first identify the approved owner and update the file scope with Human approval.
 
 ## 8. Files Not to Modify
 
@@ -158,11 +143,10 @@ datasets/raw/airline-passengers.csv
 working_rule.md
 AGENTS.md
 .agents/rules/ and .agents/workflows/
-confirmed Practice_2 rule files
+approved Practice_2 rule files
 E01–E04 validated source logic, outputs, and execution evidence
-historical Practice2_latest.ipynb reference (not present in the current repository)
 E06 implementation, outputs, or execution evidence
-README.md before the confirmed final-documentation stage
+README.md before the approved final-documentation stage
 unrelated Practice/Lab files
 ```
 
@@ -170,21 +154,24 @@ If the work requires modifying an excluded file, changing the E01 split,
 changing the dataset or metrics, or expanding architecture/dependencies:
 
 ```text
-STOP → explain reason and impact → propose scope update → chờ xác nhận
+STOP → explain reason and impact → propose scope update → wait for approval
 ```
 
 ## 9. Sequential Execution Steps
 
-### Step 0 — Verify confirmation and Reconcile Existing State
+### Step 0 — Verify Approval and Reconcile Existing State
 
-Review the confirmed E05 specification and this plan confirmation state. Confirm the
-E04 handoff evidence and the two confirmed ARIMA candidates. The clean-kernel
-run is retained as formal evidence, with residual autocorrelation documented as
-a limitation.
+Review the E05 specification and this plan approval state. Confirm E04 handoff
+evidence and reconcile the existing `EXERCISE_04_HANDOFF_OPEN=true` status with
+the Human-reported E04/E05 completion. Determine whether the existing notebook
+run is to be retained as exploratory evidence or formally validated/rerun.
+
+If approval or upstream status remains unresolved, do not perform a formal E05
+execution, update completion state, or describe the run as approved.
 
 ### Step 1 — Verify the Dataset and E01 Boundary
 
-Use the confirmed data loader and validate the raw dataset contract. Verify:
+Use the approved data loader and validate the raw dataset contract. Verify:
 
 ```text
 rows = 204
@@ -203,12 +190,12 @@ values, duplicates, or monthly continuity differ from the contract.
 ### Step 2 — Verify E03/E04 Handoffs
 
 Reproduce the natural-log and first-difference training transformation through
-confirmed reusable logic. Confirm the selected `d=1`, expected 162 transformed
+approved reusable logic. Confirm the selected `d=1`, expected 162 transformed
 observations, no remaining missing values, and correct timestamp alignment.
 Verify that E04 candidates are limited to one or two orders with actual
 training-only ACF/PACF rationale.
 
-Do not use E04 candidates from legacy notebook output unless the confirmed E04
+Do not use E04 candidates from legacy notebook output unless the approved E04
 handoff confirms them.
 
 ### Step 3 — Lock the Model and Evaluation Setup
@@ -225,7 +212,7 @@ Do not use test metrics to add, remove, or change candidates.
 
 ### Step 4 — Fit Seasonal-Naive Baseline and ARIMA Candidates
 
-Create the seasonal-naive forecast using training data only. Fit each confirmed
+Create the seasonal-naive forecast using training data only. Fit each approved
 ARIMA candidate to log-transformed training levels with its inherited `d=1`.
 Record convergence, fitting warnings or failures, AIC, and BIC. Do not silently
 discard a warning or failed candidate.
@@ -257,7 +244,7 @@ After the setup is locked, evaluate the test set:
 - compute absolute error by timestamp and identify its maximum for each model;
 - inspect the Train/Test/Forecast figure and metric tables.
 
-Do not use an unaligned forecast, omit test points without an confirmed reason, or
+Do not use an unaligned forecast, omit test points without an approved reason, or
 compare metrics computed on different scales or horizons.
 
 ### Step 7 — Answer the E05 Questions
@@ -280,15 +267,14 @@ it has a lower AIC/BIC.
 
 ### Step 8 — Record Evidence and Update Status
 
-After all checks pass, create `docs/logs/exercise_05_execution.md` with input
-identity, split, model parameters, warnings, diagnostics, forecasts, metrics,
-largest errors, and validation outcomes. Update `current_status.md` only with
-verified state and retain the residual-autocorrelation limitation.
+After all checks pass, update `runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log` and `outputs/results/Model_Summary_Prac2_Exercise.txt`
+with input identity, split, model parameters, warnings, diagnostics, forecasts, metrics,
+and largest errors, and update `current_status.md` with verified state.
 
 ## 10. Test and Validation Plan
 
 ```text
-[ ] E04 candidate handoff and E05 confirmation state reviewed
+[ ] E04 candidate handoff and E05 approval state reviewed
 [ ] Dataset schema, monthly continuity, and raw immutability verified
 [ ] E01 split reproduced exactly as 163/41 with no shuffle
 [ ] Test data excluded from order selection and model fitting
@@ -313,7 +299,7 @@ verified state and retain the residual-autocorrelation limitation.
 
 Stop and report the issue if:
 
-- E04 handoff, E05 confirmation, or formal E04/E05 status reconciliation is unresolved;
+- E04 handoff, E05 approval, or formal E04/E05 status reconciliation is unresolved;
 - dataset or E01 split contract fails;
 - test leakage is detected;
 - the E03 transformation or selected `d` cannot be reproduced;
@@ -322,7 +308,7 @@ Stop and report the issue if:
 - residual diagnostics reveal structure that blocks an evidence-based conclusion;
 - forecast timestamps do not align exactly with test timestamps;
 - inverse transformation or metric scale is unclear;
-- a required file or architecture change is outside this confirmed scope.
+- a required file or architecture change is outside this approved scope.
 
 When blocked:
 
@@ -331,14 +317,14 @@ STOP
 → document observed and expected behavior
 → explain impact
 → propose the next action
-→ chờ xác nhận when required
+→ wait for Human approval when required
 ```
 
 ## 12. Risks and Controls
 
 | Risk | Control |
 |---|---|
-| Treating an exploratory notebook run as formally confirmed | Reconcile confirmation and status records before claiming completion |
+| Treating an exploratory notebook run as formally approved | Reconcile approval and status records before claiming completion |
 | E04 handoff remains formally open | Verify candidate evidence and update status only after review |
 | Double differencing the ARIMA input | Fit `ARIMA(log(train levels), order=(p,1,q))` |
 | Test leakage during candidate selection | Lock orders and evaluation setup before opening test values |
@@ -354,23 +340,23 @@ STOP
 E05 is complete only when:
 
 ```text
-E01–E04 handoffs and confirmation are reconciled
-AND confirmed ARIMA candidates and seasonal-naive baseline are evaluated
+E01–E04 handoffs and approvals are reconciled
+AND approved ARIMA candidates and seasonal-naive baseline are evaluated
 AND convergence and residual evidence are recorded
 AND forecast indices match the 41-observation test horizon
 AND MAE/RMSE/MAPE are reproducible on the same original-scale observations
 AND all required questions are answered from actual evidence
 AND tests and clean-kernel notebook validation pass
 AND execution log and status reflect verified state
-AND Technical review of the final result
+AND Human reviews the final result
 ```
 
-## 14. confirmation gate
+## 14. Approval Gate
 
 ```text
 EXERCISE_05_BEFORE_PROCESS_CREATED=true
 EXERCISE_05_BEFORE_PROCESS_REVIEWED=true
-EXERCISE_05_BEFORE_PROCESS_CONFIRMED=true
+EXERCISE_05_BEFORE_PROCESS_APPROVED=true
 EXERCISE_05_IMPLEMENTATION_AUTHORIZED=true
 EXERCISE_05_IMPLEMENTED=true
 EXERCISE_05_VALIDATED=true

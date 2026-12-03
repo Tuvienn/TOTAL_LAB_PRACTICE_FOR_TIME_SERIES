@@ -1,22 +1,12 @@
-# E02 — Kiểm định ADF trên chuỗi gốc
+# E02 — ADF trên chuỗi train gốc
 
-## Kết luận
+ADF được thực hiện trên 163 quan sát train với alpha = 0.05, regression = c và autolag = AIC.
 
-ADF được chạy trên original training series gồm 163 observations. Với
-`p-value = 0.998907`, chưa đủ bằng chứng bác bỏ giả thuyết chuỗi có unit root.
-Chuỗi train gốc được xem là chưa dừng ở mức ý nghĩa 5%.
+| ADF statistic | p-value | Kết luận |
+|---:|---:|---|
+| 2.230893 | 0.998907 | Chưa bác bỏ H0; chuỗi gốc không dừng |
 
-## Kết quả
+Kết quả này phù hợp với EDA: trung bình và biên độ chuỗi đều tăng theo thời gian.
 
-| Chỉ số | Giá trị |
-|---|---:|
-| ADF statistic | 2.230893 |
-| p-value | 0.998907 |
-| Lag sử dụng | 14 |
-| Alpha | 0.05 |
-| Quyết định | Không bác bỏ H0 |
-
-## Evidence
-
-- <a href="../logs/exercise_02_execution.md" style="color:#1f6feb;">Execution evidence E02</a>
-- <a href="../../notebooks/Practice_2_Exercise.ipynb" style="color:#1f6feb;">Notebook core</a>
+- [Notebook nguồn](../../notebooks/Practice_2_Exercise.ipynb)
+- [Notebook log](../../runs/2026-12-04_core_e01_e05/Practice_2_Exercise.log)

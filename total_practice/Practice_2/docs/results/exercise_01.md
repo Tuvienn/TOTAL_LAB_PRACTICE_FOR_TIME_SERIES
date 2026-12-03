@@ -1,25 +1,15 @@
-# E01 — Khám phá và chuẩn bị dữ liệu
+# E01 — Dữ liệu và train/test split
 
-## Kết luận
+Dataset a10.csv có 204 quan sát theo tháng, từ 1991-07 đến 2008-06. Time index có tần suất MS, không có giá trị thiếu, timestamp trùng hoặc tháng bị khuyết.
 
-Dữ liệu `a10.csv` là chuỗi monthly hợp lệ, có 204 observations và được chia
-theo thứ tự thời gian thành 163 observations train và 41 observations test.
-Test set được giữ kín cho đến E05.
+Chuỗi được chia theo thời gian:
 
-## Kiểm tra chính
+| Phần | Số quan sát | Khoảng thời gian |
+|---|---:|---|
+| Train | 163 | 1991-07 đến 2005-01 |
+| Test | 41 | 2005-02 đến 2008-06 |
 
-| Kiểm tra | Kết quả |
-|---|---:|
-| Tổng observations | 204 |
-| Train | 163 |
-| Test | 41 |
-| Missing values | 0 |
-| Duplicate timestamps | 0 |
-| Missing intervals | 0 |
-| Shuffle | Không |
+Test được giữ lại cho forecast evaluation ở E05; E02–E04 chỉ dùng train.
 
-## Evidence
-
-- <a href="../logs/exercise_01_execution.md" style="color:#1f6feb;">Execution evidence E01</a>
-- <a href="../../outputs/figures/01_original_time_series.png" style="color:#1f6feb;">Biểu đồ chuỗi gốc</a>
-- <a href="../../notebooks/Practice_2_Exercise.ipynb" style="color:#1f6feb;">Notebook core</a>
+- [Validation](../../runs/2026-12-04_core_e01_e05/validation.md)
+- [Figure chuỗi gốc](../../runs/2026-12-04_core_e01_e05/figures/01_original_time_series.png)

@@ -1,144 +1,46 @@
-# PRACTICE 2 — CURRENT STATUS
+# Practice 2 — Trạng thái hiện tại
 
-## Current Stage
+## Core E01–E05
 
-```text
-EXERCISE_01_COMPLETED
-EXERCISE_02_COMPLETED
-EXERCISE_03_COMPLETED_WITH_LOG_TRANSFORMATION
-EXERCISE_04_COMPLETED
-EXERCISE_05_COMPLETED_WITH_RESIDUAL_AUTOCORRELATION_LIMITATION
-EXERCISE_06_ADVANCED_WORKFLOW_VALIDATED
-EXERCISE_06_COMPLETED_AS_EXPLORATORY_EXTENSION
-```
+Core workflow đã được chạy lại và kiểm tra trong run ngày 2026-12-04.
 
-## Exercise 04–05 Status Note
+- Notebook: 13 code cells chạy liên tục, không có error output.
+- Dataset a10.csv: 204 quan sát theo tháng.
+- Train/test: 163 tháng train và 41 tháng test theo thứ tự thời gian.
+- Environment: Python 3.15.2, statsmodels 0.15.0, pandas 3.1.2, scikit-learn 1.9.1.
+- Run: [2026-12-04_core_e01_e05](../../runs/2026-12-04_core_e01_e05/).
 
-```text
-confirmed state: E04 and E05 completed
-Canonical core notebook: notebooks/Practice_2_Exercise.ipynb
-Notebook contents: validated clean-kernel execution evidence
-E04/E05 formal execution logs and status reconciliation: completed
-```
+| Model | RMSE | Kết luận |
+|---|---:|---|
+| Seasonal-Naive (s=12) | 5.186466 | Baseline |
+| ARIMA(1,1,1) | 4.865791 | Bỏ sót mùa vụ |
+| ARIMA(2,1,1) | 4.834521 | Bỏ sót mùa vụ |
+| SARIMA(1,1,1)(0,1,1,12) | 1.491533 | RMSE thấp nhất |
 
-The E04 and E05 specifications and before-process plans are now confirmed and
-validated. E05 retains a documented residual-autocorrelation limitation.
+SARIMA cải thiện forecast rõ rệt, nhưng residual chưa hoàn toàn là white noise: Ljung–Box p-value là 0.0141166 ở lag 12 và 0.0109686 ở lag 24.
 
-## Protocol Reconciliation Rerun
+## E06 — AirPassengers
 
-```text
-execution source: notebooks/Practice_2_Exercise.ipynb, clean-kernel rerun
-execution date: 2026-11-25
-train observations: 163
-test observations: 41
-E02 input: original training series only
-E03 transformation: natural_log + first difference
-E03 selected d: 1
-E04 input: log-first-difference training series
-E05 fit scale: log training levels with d=1
-E05 forecast horizon: 41 months
-E05 baseline: seasonal-naive, seasonal period 12
-E05 residual diagnostics: Ljung–Box included
-formal completion: confirmed in the project record with residual-autocorrelation limitation
-```
+E06 đã được chạy lại trong [2026-12-04_advanced_e06](../../runs/2026-12-04_advanced_e06/).
 
-The rerun establishes reproducible train-only and holdout boundaries for the
-confirmed E04/E05 workflow. The residual limitation remains part of the formal
-result and does not get hidden by the model comparison.
+| Model | RMSE | Kết luận |
+|---|---:|---|
+| ARIMA(1,1,1) | 96.327159 | Residual còn tự tương quan mạnh |
+| SARIMA(0,1,1)(0,1,1,12) | 15.680392 | Residual đạt white-noise diagnostic |
+| SARIMA(1,1,1)(0,1,1,12) | 14.917399 | RMSE thấp nhất; residual đạt white-noise diagnostic |
 
-## Exercise 06 — AirPassengers Advanced Extension Status
+E06 là phần mở rộng độc lập; kết quả này không thay thế hay gộp vào kết luận cho core dataset a10.
 
-```text
-implementation source: notebooks/Practice_2_Advanced.ipynb, existing notebook adjusted in place
-implementation authorization: true
-validation status: completed clean-kernel execution
-completion status: completed as an exploratory extension
-dataset: airline-passengers.csv
-rows: 144
-train observations: 115
-test observations: 29
-split: chronological 80/20, shuffle=false
-model comparison: ARIMA(0,1,1) baseline and SARIMA(0,1,1)(0,1,1,12)
-completed diagnostics: residual plot, residual ACF and Ljung–Box at lags 12 and 24
-completed evaluation: MAE and RMSE on the same 29-month holdout
-execution evidence: docs/logs/exercise_06_execution.md
-official run: 2026-11-27_e06_113951
-official raw log: runs/2026-11-27_e06_113951/Practice_2_Advanced.log
-```
+## Evidence chính
 
-Historical exploratory outputs are not used as evidence for the adjusted workflow.
-E06 is an advanced extension; the official clean-kernel run and final output
-inspection are recorded above. It remains separate from the core E01–E05 result.
+- [Xác minh run](../../runs/2026-12-04_core_e01_e05/validation.md)
+- [Runner log](../../runs/2026-12-04_core_e01_e05/runner.log)
+- [Notebook log](../../runs/2026-12-04_core_e01_e05/Practice_2_Exercise.log)
+- [Model summary](../../runs/2026-12-04_core_e01_e05/results/Model_Summary_Prac2_Exercise.txt)
+- [Xác minh E06](../../runs/2026-12-04_advanced_e06/validation.md)
+- [E06 notebook log](../../runs/2026-12-04_advanced_e06/Practice_2_Advanced.log)
 
-## Exercise 01 Evidence
+## Việc còn lại
 
-```text
-dataset validated: true
-rows: 204
-monthly index: valid
-missing values: 0
-duplicate timestamps: 0
-missing intervals: 0
-train observations: 163
-test observations: 41
-test set sealed: true
-original plot created: true
-```
-
-## Scientific Boundary
-
-E01 only records EDA observations. No ADF, differencing, model fitting or forecasting
-was performed. The initial EDA assessment is increasing trend, possible annual
-seasonality and likely non-stationarity; E02 is required for statistical testing.
-
-## Authorization State
-
-The authorization block below preserves the existing formal E01–E04 record.
-`EXERCISE_04_HANDOFF_OPEN=false`; E04 has handed confirmed ARIMA candidates
-to E05. E05 is complete with the residual-autocorrelation limitation recorded.
-
-```text
-EXERCISE_01_IMPLEMENTATION_AUTHORIZED=true
-EXERCISE_01_IMPLEMENTED=true
-EXERCISE_01_VALIDATED=true
-EXERCISE_01_COMPLETED=true
-EXERCISE_02_IMPLEMENTATION_AUTHORIZED=true
-EXERCISE_02_IMPLEMENTED=true
-EXERCISE_02_VALIDATED=true
-EXERCISE_02_COMPLETED=true
-EXERCISE_03_IMPLEMENTATION_AUTHORIZED=true
-EXERCISE_03_IMPLEMENTED=true
-EXERCISE_03_VALIDATED=true
-EXERCISE_03_COMPLETED=true
-EXERCISE_03_BLOCKED_BY_SCIENTIFIC_RESULT=false
-EXERCISE_04_HANDOFF_OPEN=false
-```
-
-## Exercise 03 Result
-
-```text
-raw first difference created: true
-raw first-difference ADF statistic: -1.706074
-raw first-difference p-value: 0.427986
-raw first-difference decision: fail to reject H0
-remediation transformation: natural logarithm
-regular differencing order: 1
-log first-differenced observations: 162
-remaining missing values: 0
-ADF statistic: -3.659486
-p-value: 0.004720
-used lag: 13
-n observations: 148
-decision: reject H0
-selected d: 1
-stationarity supported: true on log first-differenced training scale
-test set used: false
-E04 handoff: completed and closed
-```
-
-## Exercise 03 Limitation
-
-ADF evidence supports removal of the non-seasonal unit root on the log first-differenced
-training scale. The inspected plot still shows recurring annual spikes, so this result
-does not claim that seasonal dependence has disappeared. E04 must use the exact
-transformed training series and report seasonal ACF/PACF structure honestly.
+1. Duyệt bản hoàn thiện và audit cuối.
+2. Sau khi được chấp nhận, thay thế thư mục Practice_2 chính rồi kiểm tra lại đường dẫn.

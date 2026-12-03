@@ -8,15 +8,15 @@ Exercise ID: EXERCISE_03
 Topic: Differencing and ADF Retest
 Dataset: Monthly Retail Sales
 Input: Original training series and E02 ADF result
-Transformation protocol: raw first difference, then confirmed log + first difference remediation
+Transformation protocol: raw first difference, then approved log + first difference remediation
 Regular differencing order tested: 1
 Significance level: 0.05
 Model training required: NO
-Specification status: CONFIRMED
+Specification status: APPROVED
 Current execution result: COMPLETED_WITH_LOG_TRANSFORMATION
 Downstream gate: OPEN_FOR_E04_REVIEW
 Execution state owner: docs/status/current_status.md
-Execution evidence: docs/logs/exercise_03_execution.md
+Execution evidence: runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
 ## 2. Objective
@@ -38,7 +38,7 @@ Exercise 3 không chạy ACF/PACF, không fit model và không forecast.
 Original training series from Exercise 1
 ADF result and stationarity conclusion from Exercise 2
 Test set: sealed and excluded
-Confirmed transformation: natural logarithm
+Approved transformation: natural logarithm
 Regular differencing: first order
 Significance level α: 0.05
 ```
@@ -89,19 +89,15 @@ Forecast generation: NO
 ```text
 outputs/figures/02_first_differenced_series.png
 outputs/figures/02_log_first_differenced_series.png
-outputs/results/adf_differenced_series.csv
-outputs/results/adf_differenced_critical_values.csv
-outputs/results/adf_log_first_differenced_series.csv
-outputs/results/adf_log_first_differenced_critical_values.csv
-outputs/results/e03_transformation_comparison.csv
-outputs/results/differencing_decision.csv
+notebooks/Practice_2_Exercise.ipynb (E03 ADF remediation & decision tables)
+runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
 Narrative output phải phân biệt raw first-difference failure với log first-difference
 remediation, ghi analysis scale và trả lời `d` bằng bao nhiêu. Nếu evidence chưa đủ,
 câu trả lời hợp lệ là `selected_d = REVIEW_REQUIRED`.
 
-Execution result phải được truy vết qua `docs/logs/exercise_03_execution.md` và
+Execution result phải được truy vết qua `runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log` và
 `docs/status/current_status.md`; specification này không thay thế execution evidence.
 
 ## 8. Interpretation Questions
@@ -140,7 +136,7 @@ Phải dừng nếu E02 chưa validated, input không phải original training s
 leakage xảy ra, có giá trị không dương, log/differencing fail, ADF fail, remediation
 chưa stationary hoặc cần đổi parameter/scope.
 
-Khi dừng: `STOP → document issue → explain impact → propose next action → chờ xác nhận`.
+Khi dừng: `STOP → document issue → explain impact → propose next action → wait for approval`.
 
 ## 11. Execution Completion và Scientific Handoff
 

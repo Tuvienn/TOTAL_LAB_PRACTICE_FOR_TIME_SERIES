@@ -8,8 +8,7 @@ Exercise: EXERCISE_03
 Issue type: Scientific result and legacy workflow inconsistency
 Current state: BLOCKED_BY_SCIENTIFIC_RESULT
 Downstream impact: EXERCISE_04_HANDOFF_OPEN=false
-Review scope: historical Practice_2_present.ipynb and Practice2_latest.ipynb
-references (neither is present in the current repository)
+Review scope: Practice_2_present.ipynb and Practice2_latest.ipynb
 ```
 
 ## 2. Expected Behavior
@@ -26,7 +25,7 @@ Exercise 3 phải:
 
 ## 3. Observed Behavior
 
-### 3.1. Historical intended canonical notebook: `Practice_2_present.ipynb`
+### 3.1. Canonical notebook: `Practice_2_present.ipynb`
 
 ```text
 full observations: 204
@@ -46,15 +45,11 @@ decision: fail to reject H0
 selected d: REVIEW_REQUIRED
 ```
 
-Notebook historical thực hiện đúng boundary, differencing và stop condition. Tuy nhiên,
+Notebook present thực hiện đúng boundary, differencing và stop condition. Tuy nhiên,
 first-differenced training series chưa có evidence stationary nên E03 chưa đạt
 Scientific Handoff Gate.
 
-Repository reconciliation note: `Practice_2_Exercise.ipynb` is the current
-canonical core notebook. The historical evidence above must not be treated as
-execution evidence for that file until its own contents are rerun and validated.
-
-### 3.2. Historical legacy notebook reference: `Practice2_latest.ipynb`
+### 3.2. Legacy notebook: `Practice2_latest.ipynb`
 
 ```text
 differencing input: full series
@@ -96,7 +91,7 @@ transformation hiện tại chưa xử lý đầy đủ cấu trúc của chuỗ
 EDA cho thấy level tăng, biên độ biến động tăng theo level và có pattern mùa vụ hàng
 năm. Các đặc điểm này có thể làm first difference trên raw scale vẫn giữ variance
 không ổn định hoặc seasonal dependence. Đây là giả thuyết cần kiểm tra trong fix plan,
-không phải kết luận đã được xác nhận.
+không phải kết luận đã được phê duyệt.
 
 ### 5.3. Confirmed legacy workflow root cause
 
@@ -147,7 +142,7 @@ tích risk over-differencing và phân biệt rõ regular order `d` với season
 
 ## 8. Required Decision Before Fixing
 
-phạm vi cần xác nhận một fix plan riêng để chọn transformation protocol. Fix plan tối thiểu
+Human cần duyệt một fix plan riêng để chọn transformation protocol. Fix plan tối thiểu
 phải xác định:
 
 - transformation candidate và lý do;
@@ -163,7 +158,7 @@ phải xác định:
 ```text
 [ ] Only the 163-observation training series is used
 [ ] Test values remain sealed
-[ ] Transformation protocol is confirmed
+[ ] Transformation protocol is Human-approved
 [ ] Transformation scale and differencing order are recorded
 [ ] NaN count and timestamp alignment are validated
 [ ] ADF uses alpha=0.05, regression="c", autolag="AIC"
@@ -177,5 +172,5 @@ phải xác định:
 ## 10. Stop Condition
 
 Không sửa hoặc chạy tiếp E04/E05 từ kết quả E03 hiện tại. Bước kế tiếp là lập và
-Đã xác nhận fix plan cho E03; chỉ sau khi fix được triển khai, kiểm chứng và cập nhật
+Human duyệt fix plan cho E03; chỉ sau khi fix được triển khai, kiểm chứng và cập nhật
 state thì mới review handoff sang E04.

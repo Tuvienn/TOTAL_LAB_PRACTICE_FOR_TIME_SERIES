@@ -1,194 +1,105 @@
-# Practice 2 — ADF and ARIMA/SARIMA
+# Practice 2 — ADF, ARIMA và SARIMA
 
-Practice 2 thực hành kiểm định tính dừng, transformation, ACF/PACF, ARIMA và
-mở rộng SARIMA trên dữ liệu chuỗi thời gian monthly. Notebook core là
-`notebooks/Practice_2_Exercise.ipynb`; notebook nâng cao là
-`notebooks/Practice_2_Advanced.ipynb`.
+Practice 2 phân tích chuỗi thời gian theo quy trình: chia dữ liệu theo thời gian, kiểm định tính dừng, chọn ứng viên từ ACF/PACF, fit model và đánh giá trên holdout.
 
-<p>
-<a href="docs/results/README.md" style="color:#1f6feb; font-weight:600;">🔗 Mở Dashboard kết quả</a>
-&nbsp; · &nbsp;
-<a href="notebooks/Practice_2_Exercise.ipynb" style="color:#1f6feb; font-weight:600;">🔗 Mở Notebook chính</a>
-&nbsp; · &nbsp;
-<a href="docs/plans/project_overview.md" style="color:#1f6feb; font-weight:600;">🔗 Project Overview</a>
-&nbsp; · &nbsp;
-<a href="docs/status/current_status.md" style="color:#1f6feb; font-weight:600;">🔗 Current Status</a>
-</p>
+## Dataset và notebook
 
-## Mục lục
+| Phần | Dataset | Train / Test | Notebook |
+|---|---|---|---|
+| Core E01–E05 | Monthly Retail Sales (a10.csv), chu kỳ 12 tháng | 163 tháng (1991-07 đến 2005-01) / 41 tháng (2005-02 đến 2008-06) | [Practice_2_Exercise.ipynb](notebooks/Practice_2_Exercise.ipynb) |
+| E06 mở rộng | AirPassengers, chu kỳ 12 tháng | 115 tháng / 29 tháng | [Practice_2_Advanced.ipynb](notebooks/Practice_2_Advanced.ipynb); [run đã kiểm tra](runs/2026-12-04_advanced_e06/) |
 
-1. [Mục tiêu](#1-mục-tiêu)
-2. [Dataset và integrity](#2-dataset-và-integrity)
-3. [Notebook và môi trường](#3-notebook-và-môi-trường)
-4. [Workflow theo Exercise](#4-workflow-theo-exercise)
-5. [Protocol chính](#5-protocol-chính)
-6. [Kết quả chính](#6-kết-quả-chính)
-7. [Dashboard và output](#7-dashboard-và-output)
-8. [Cấu trúc thư mục](#8-cấu-trúc-thư-mục)
-9. [Giới hạn hiện tại](#9-giới-hạn-hiện-tại)
-10. [Kiểm tra trước khi merge](#10-kiểm-tra-trước-khi-merge)
+## Quy trình core E01–E05
 
-## 1. Mục tiêu
+1. Kiểm tra dữ liệu a10.csv, sau đó cố định train/test theo thứ tự thời gian.
+2. Kiểm định ADF trên train. Chuỗi gốc không dừng; log(train) sau sai phân bậc 1 có p-value 0.004720.
+3. ACF/PACF của chuỗi đã biến đổi gợi ý ARIMA(1,1,1) và ARIMA(2,1,1). Các đỉnh ở lag 12, 24, 36 cho thấy cần kiểm tra thành phần mùa vụ.
+4. So sánh seasonal-naive baseline, hai ARIMA và SARIMA(1,1,1)(0,1,1,12) trên cùng 41 tháng test.
 
-- Nhận diện chuỗi dừng và không dừng bằng ADF.
-- Xác định transformation và regular differencing order `d`.
-- Dùng ACF/PACF để đề xuất ARIMA candidates.
-- Fit model, kiểm tra residual và Ljung–Box.
-- Forecast trên chronological holdout và đánh giá bằng MAE, RMSE, MAPE.
-- Khảo sát SARIMA trên AirPassengers ở E06.
+## Kết quả core đã kiểm tra
 
-## 2. Dataset và integrity
+Run [2026-12-04_core_e01_e05](runs/2026-12-04_core_e01_e05/) hoàn tất không lỗi, với 13 code cells chạy tuần tự.
 
-| Dataset | File | Scope |
-|---|---|---|
-| Monthly Retail Sales | `datasets/raw/a10.csv` | E01–E05 |
-| AirPassengers | `datasets/raw/airline-passengers.csv` | E06 |
+| Model | MAE | RMSE | MAPE (%) |
+|---|---:|---:|---:|
+| SARIMA(1,1,1)(0,1,1,12) | 1.181254 | 1.491533 | 6.397792 |
+| ARIMA(2,1,1) | 3.806140 | 4.834521 | 18.357642 |
+| ARIMA(1,1,1) | 3.833269 | 4.865791 | 18.493908 |
+| Seasonal-Naive (s=12) | 4.256436 | 5.186466 | 20.097262 |
 
-Các file trong `datasets/raw/` là source of truth và không được chỉnh sửa.
-Transformation, differencing, train/test split và forecast được tạo trên working
-objects trong memory. `datasets/processed/` hiện không chứa processed dataset.
+SARIMA có RMSE thấp nhất trên holdout. Tuy nhiên, residual SARIMA vẫn còn tự tương quan nhẹ: Ljung–Box p-value là 0.0141166 ở lag 12 và 0.0109686 ở lag 24. Vì vậy, không kết luận residual là white noise hoàn toàn.
 
-## 3. Notebook và môi trường
+## Kết quả E06
 
-### Notebook chính
+E06 là phần mở rộng độc lập trên AirPassengers, với 115 tháng train và 29 tháng test.
 
-- <a href="notebooks/Practice_2_Exercise.ipynb" style="color:#1f6feb; font-weight:600;">Mở notebook core E01–E05</a>
-- <a href="notebooks/Practice_2_Advanced.ipynb" style="color:#1f6feb;">Mở notebook Advanced E06</a>
+| Model | RMSE | Residual diagnostic |
+|---|---:|---|
+| ARIMA(1,1,1) | 96.327159 | Còn tự tương quan mạnh |
+| SARIMA(0,1,1)(0,1,1,12) | 15.680392 | Đạt Ljung–Box tại lag 12 và 24 |
+| SARIMA(1,1,1)(0,1,1,12) | 14.917399 | RMSE thấp nhất, đạt Ljung–Box |
 
-Notebook Advanced là exploratory extension độc lập; không thay thế trạng thái
-của core practice.
+Evidence E06: [validation](runs/2026-12-04_advanced_e06/validation.md), [notebook log](runs/2026-12-04_advanced_e06/Practice_2_Advanced.log), [forecast comparison](runs/2026-12-04_advanced_e06/figures/06_airpassengers_forecast_comparison.png) và [metrics CSV](runs/2026-12-04_advanced_e06/results/06_airpassengers_metrics.csv).
 
-### Cách chạy
+## Chạy lại core workflow
 
-Khuyến nghị chọn kernel `practice2-timeseries` từ project root.
+Từ thư mục Practice 2:
 
-```bash
-cd "/Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_2"
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m ipykernel install --user --name practice2_core --display-name "Python (Practice 2)"
+~~~
 
-PRACTICE_2_RUN_ID="YYYY-MM-DD_core_protocol" \
-"/Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/Presentation-24.10.2026/.venv/bin/jupyter" \
-nbconvert \
---to notebook \
---execute \
---stdout \
---ExecutePreprocessor.kernel_name=practice2-timeseries \
---ExecutePreprocessor.timeout=1800 \
-notebooks/Practice_2_Exercise.ipynb \
-> /private/tmp/Practice_2_Exercise_run.ipynb
-```
+Kiểm tra môi trường mà không fit model:
 
-Raw runtime log của mỗi run nằm tại `runs/<RUN_ID>/Practice_2_Exercise.log`.
+~~~bash
+python scripts/run_practice2_core.py --run-id preflight_2026_12_04 --check-only
+~~~
 
-## 4. Workflow theo Exercise
+Chạy workflow với một run ID mới:
 
-```text
-E01 — EDA và chuẩn bị chuỗi
-  ↓
-E02 — ADF trên original training series
-  ↓
-E03 — Log transformation, differencing và ADF retest
-  ↓
-E04 — ACF/PACF và provisional candidates
-  ↓
-E05 — ARIMA/SARIMA fitting, diagnostics và 41-month evaluation
-  ↓
-E06 — AirPassengers SARIMA exploratory extension
-```
+~~~bash
+python scripts/run_practice2_core.py --run-id core_rerun_01
+~~~
 
-E01–E05 dùng Monthly Retail Sales. E06 là extension độc lập trên AirPassengers.
+Script không ghi đè notebook nguồn, figures, results hoặc log đã có. Artifacts của mỗi lần chạy được lưu dưới runs/<run_id>/.
 
-## 5. Protocol chính
+E06 chạy riêng:
 
-- Chronological boundary: `163` train observations và `41` test observations.
-- Test set được sealed cho đến E05.
-- E02 chạy ADF trên original training series.
-- E03 dùng natural-log first difference và kết luận chính thức `d=1`.
-- E04 tính ACF/PACF trên log-first-difference training series.
-- E05 fit hai ARIMA candidates trên log training levels với `d=1`.
-- E05 forecast đúng 41 tháng, inverse-log về original sales scale.
-- Seasonal-naive baseline có seasonal period `12` được dùng để tham chiếu.
-- Residual ACF và Ljung–Box phải được xem xét trước khi claim white noise.
+~~~bash
+python scripts/run_practice2_advanced.py --run-id advanced_e06_rerun_01
+~~~
 
-## 6. Kết quả chính
+## Evidence của run đã kiểm tra
 
-Kết luận và artifact được trình bày theo từng exercise trong
-<a href="docs/results/README.md" style="color:#1f6feb; font-weight:600;">Dashboard kết quả</a>.
+- [Xác minh run](runs/2026-12-04_core_e01_e05/validation.md)
+- [Runner log](runs/2026-12-04_core_e01_e05/runner.log)
+- [Notebook log](runs/2026-12-04_core_e01_e05/Practice_2_Exercise.log)
+- [Model summary](runs/2026-12-04_core_e01_e05/results/Model_Summary_Prac2_Exercise.txt)
+- [Forecast comparison](runs/2026-12-04_core_e01_e05/figures/05_forecast_comparison.png)
+- [Residual diagnostics](runs/2026-12-04_core_e01_e05/figures/05_residual_diagnostics.png)
+- [Xác minh E06](runs/2026-12-04_advanced_e06/validation.md)
+- [E06 forecast comparison](runs/2026-12-04_advanced_e06/figures/06_airpassengers_forecast_comparison.png)
 
-- E01: completed và validated.
-- E02: train-only evidence validated.
-- E03: natural-log first difference, `d=1`, evidence validated.
-- E04: ACF/PACF và candidates đã được xác nhận.
-- E05: fitting, 41-month forecast, baseline và residual diagnostics đã được kiểm tra; residual autocorrelation là limitation cần ghi nhận.
-- E06: advanced ARIMA/SARIMA extension đã được chạy và xác nhận trên holdout 29 tháng; SARIMA là mô hình được ưu tiên.
+## Cấu trúc chính
 
-### Kết quả từng Exercise
-
-- <a href="docs/results/exercise_01.md" style="color:#1f6feb;">E01 — EDA và chuẩn bị chuỗi</a>
-- <a href="docs/results/exercise_02.md" style="color:#1f6feb;">E02 — ADF trên training series</a>
-- <a href="docs/results/exercise_03.md" style="color:#1f6feb;">E03 — Transformation và differencing</a>
-- <a href="docs/results/exercise_04.md" style="color:#1f6feb;">E04 — ACF/PACF</a>
-- <a href="docs/results/exercise_05.md" style="color:#1f6feb;">E05 — ARIMA và forecast 41 tháng</a>
-- <a href="docs/results/exercise_06.md" style="color:#1f6feb;">E06 — SARIMA extension</a>
-
-## 7. Dashboard và output
-
-<a href="docs/results/README.md" style="color:#1f6feb; font-weight:600;">🔗 Mở Dashboard Practice 2</a>
-
-Dashboard liên kết tới kết luận, hình, model summary, execution evidence và raw
-run log tương ứng của từng exercise.
-
-Notebook dùng `pandas Styler` để hiển thị bảng có màu: màu xanh cho
-baseline/reference hoặc trạng thái đạt; màu vàng cho candidate cần review hoặc
-reconciliation. Artifact legacy được tách trong `outputs/legacy/`.
-
-Execution evidence dạng Markdown nằm trong `docs/logs/`; raw runtime log nằm
-trong `runs/` và không thay thế execution evidence đã diễn giải.
-
-## 8. Cấu trúc thư mục
-
-```text
+~~~text
 Practice_2/
-├── config/
-├── datasets/raw/              # raw data bất biến
-├── datasets/processed/        # không có processed dataset hiện tại
-├── docs/
-│   ├── exercise_details/
-│   ├── plans/
-│   ├── logs/
-│   ├── results/               # dashboard và diễn giải E01–E06
-│   ├── rules/
-│   └── status/
-├── runs/                      # raw runtime logs theo run ID
-├── notebooks/
-├── outputs/
-│   ├── figures/
-│   ├── legacy/
-│   └── results/
-├── src/practice_2/
-├── tests/
-└── pyproject.toml
-```
+├── datasets/raw/        # Dữ liệu gốc
+├── notebooks/           # Notebook core và E06
+├── scripts/             # Script chạy core workflow
+├── runs/                # Log và artifacts theo từng run
+├── outputs/             # Artifacts tham chiếu
+├── docs/                # Kế hoạch, status, report và chỉ mục log
+├── src/                 # Hàm load dữ liệu, ADF và plotting
+└── tests/               # Unit tests hiện có
+~~~
 
-## 9. Giới hạn hiện tại
+## Tài liệu liên quan
 
-E04/E05 đã completed và được xác nhận bằng clean-kernel run. Residual
-Ljung–Box của core E05 vẫn cho thấy autocorrelation, vì vậy không được kết luận
-residual là white noise. E06 là exploratory extension độc lập, đã được xác nhận
-bằng run `2026-11-27_e06_113951` trên holdout 29 tháng và không thay thế core
-E01–E05.
-
-## 10. Kiểm tra trước khi merge
-
-```bash
-cd "/Users/vientu/Time Series/TOTAL_LAB_PRACTICE_FOR_TIME_SERIES/total_practice/Practice_2"
-PYTHONPATH=src .venv/bin/pytest -q
-.venv/bin/jupyter nbconvert --to script --stdout notebooks/Practice_2_Exercise.ipynb > /private/tmp/Practice_2_Exercise.py
-.venv/bin/python -m py_compile /private/tmp/Practice_2_Exercise.py
-git diff --check
-```
-
-Các kiểm tra bao phủ data loading, stationarity, ACF/PACF, forecasting,
-forecast-index alignment, table styling và project-root portability. Trước khi
-merge cần xác nhận test không bị dùng trong E02–E04, E05 có đúng 41 forecast
-observations, baseline/residual diagnostics được báo cáo và log–outputs–status
-cùng phản ánh một run.
+- [Lịch sử run](docs/logs/historical_runs.md)
+- [Trạng thái hiện tại](docs/status/current_status.md)
+- [Hướng dẫn script](scripts/README.md)

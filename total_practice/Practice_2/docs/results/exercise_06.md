@@ -1,46 +1,16 @@
-# E06 — SARIMA trên AirPassengers
+# E06 — AirPassengers extension
 
-## Trạng thái
+E06 dùng AirPassengers như một phần mở rộng độc lập với 115 tháng train và 29 tháng test.
 
-`Đã xác nhận bằng clean-kernel execution — run 2026-11-27_e06_113951`.
+| Model | MAE | RMSE | MAPE (%) |
+|---|---:|---:|---:|
+| ARIMA(1,1,1) | 84.254030 | 96.327159 | 21.006029 |
+| SARIMA(0,1,1)(0,1,1,12) | 12.604245 | 15.680392 | 2.828128 |
+| SARIMA(1,1,1)(0,1,1,12) | 12.164590 | 14.917399 | 2.785969 |
 
-Notebook E06 giữ bố cục cũ và được điều chỉnh trực tiếp để có input validation,
-training-only differencing, ACF/PACF, ARIMA baseline, SARIMA, residual diagnostics
-và 29-month holdout evaluation. E06 là advanced extension độc lập, không thay đổi
-trạng thái completed của core E01–E05.
+SARIMA(1,1,1)(0,1,1,12) có RMSE thấp nhất. Cả hai SARIMA đều vượt qua Ljung–Box diagnostic tại lag 12 và 24; ARIMA không mùa vụ thì không.
 
-## Nội dung hiện có
-
-- Dataset: `datasets/raw/airline-passengers.csv`.
-- Chronological split: 115 train và 29 test observations.
-- Seasonal period: `s=12`.
-- Notebook: <a href="../../notebooks/Practice_2_Advanced.ipynb" style="color:#1f6feb;">Practice_2_Advanced.ipynb</a>.
-- Runtime log chính thức: `runs/2026-11-27_e06_113951/Practice_2_Advanced.log`.
-- Machine-readable outputs của run chính thức:
-  - `outputs/results/06_airpassengers_validation.csv`
-  - `outputs/results/06_airpassengers_split.csv`
-  - `outputs/results/06_airpassengers_adf_results.csv`
-  - `outputs/results/06_airpassengers_model_candidates.csv`
-  - `outputs/results/06_airpassengers_model_diagnostics.csv`
-  - `outputs/results/06_airpassengers_forecasts.csv`
-  - `outputs/results/06_airpassengers_metrics.csv`
-- Figures của run chính thức:
-  - `outputs/figures/06_airpassengers_original_series.png`
-  - `outputs/figures/06_airpassengers_differencing.png`
-  - `outputs/figures/06_airpassengers_acf_pacf.png`
-  - `outputs/figures/06_airpassengers_residual_diagnostics.png`
-  - `outputs/figures/06_airpassengers_forecast_arima.png`
-  - `outputs/figures/06_airpassengers_forecast_sarima.png`
-  - `outputs/figures/06_airpassengers_forecast_comparison.png`
-
-## Kết quả và điểm cần chú ý
-
-- Forecast được đánh giá trên đúng 29 tháng test, không dùng test set để fit.
-- ARIMA(0,1,1): MAE `88.420620`, RMSE `101.104982`.
-- SARIMA(0,1,1)(0,1,1,12): MAE `24.059215`, RMSE `30.580049`.
-- Ljung–Box của SARIMA tại lag 12 và 24 lần lượt có p-value `0.1205` và
-  `0.3304`, nên không bác bỏ giả thuyết không có tự tương quan ở các lag đã chọn.
-- Chi tiết execution và artifact được ghi trong
-  [`docs/logs/exercise_06_execution.md`](../logs/exercise_06_execution.md).
-
-Không dùng các output exploratory cũ làm evidence cho workflow đã điều chỉnh.
+- [Validation](../../runs/2026-12-04_advanced_e06/validation.md)
+- [Forecast comparison](../../runs/2026-12-04_advanced_e06/figures/06_airpassengers_forecast_comparison.png)
+- [Metrics CSV](../../runs/2026-12-04_advanced_e06/results/06_airpassengers_metrics.csv)
+- [Diagnostics CSV](../../runs/2026-12-04_advanced_e06/results/06_airpassengers_model_diagnostics.csv)

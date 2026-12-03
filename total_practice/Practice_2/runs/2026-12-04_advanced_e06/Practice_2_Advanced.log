@@ -1,0 +1,8 @@
+2026-12-04 02:10:57,092 - INFO - Initialized Practice 2 E06 run.
+2026-12-04 02:10:57,103 - INFO - Validated AirPassengers | total=144 | train=115 | test=29
+2026-12-04 02:10:58,609 - INFO - Saved E06 figures and result tables under runs/2026-12-04_advanced_e06
+2026-12-04 02:10:58,609 - INFO - E06 evaluation:
+                  Model       MAE      RMSE  MAPE (%) Max Error Month  Max Absolute Error
+SARIMA(1,1,1)(0,1,1,12) 12.164590 14.917399  2.785969         1960-03           33.013766
+SARIMA(0,1,1)(0,1,1,12) 12.604245 15.680392  2.828128         1960-07           30.333677
+           ARIMA(1,1,1) 84.254030 96.327159 21.006029         1958-11          186.107318
