@@ -11,14 +11,13 @@ Input: Stationary log first-differenced training series from E03
 Inherited transformation: natural_log
 Inherited regular differencing order: d = 1
 Model training required: NO
-Specification status: CONFIRMED_AND_VALIDATED
-Implementation authorized: YES
+Specification status: APPROVED
 Execution state owner: docs/status/current_status.md
-Execution evidence: docs/logs/exercise_04_execution.md
+Execution evidence: runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
-Specification này định nghĩa yêu cầu khoa học của E04. Nó không cho phép triển khai
-code, chỉnh notebook, tạo output hoặc mở handoff sang E05 khi chưa có confirmation.
+Specification này định nghĩa yêu cầu khoa học của E04 và đã được Human phê duyệt để
+triển khai, kiểm chứng trong `notebooks/Practice_2_Exercise.ipynb`.
 
 ## 2. Objective
 
@@ -56,7 +55,7 @@ legacy hoặc bất kỳ test observation nào.
 ## 4. Required Steps
 
 1. Verify E03 completion, transformation metadata, selected `d` và sealed test set.
-2. Reproduce đúng log first-differenced training series bằng confirmed reusable logic.
+2. Reproduce đúng log first-differenced training series bằng approved reusable logic.
 3. Validate identity, length, timestamps, missing values và stationarity handoff.
 4. Tính ACF đến lag 36 với confidence interval 95%.
 5. Tính PACF đến lag 36 bằng `method="ywm"` với confidence interval 95%.
@@ -111,9 +110,8 @@ SARIMA identification: NOT IN E04
 
 ```text
 outputs/figures/03_acf_pacf_log_first_differenced.png
-outputs/results/acf_log_first_differenced.csv
-outputs/results/pacf_log_first_differenced.csv
-outputs/results/arima_candidates.csv
+notebooks/Practice_2_Exercise.ipynb (E04 ACF/PACF lag summary & ARIMA candidates)
+runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
 ACF/PACF result schema tối thiểu:
@@ -139,7 +137,7 @@ pacf_evidence
 status
 ```
 
-Execution result phải được truy vết qua `docs/logs/exercise_04_execution.md` và
+Execution result phải được truy vết qua `runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log` và
 `docs/status/current_status.md`; specification này không thay thế execution evidence.
 
 ## 8. Interpretation Questions
@@ -184,13 +182,13 @@ training series, có test leakage, missing/alignment sai, stationarity evidence 
 còn đạt, ACF/PACF computation fail, parameters cần đổi, hoặc không có candidate nào
 có rationale truy vết được.
 
-Khi dừng: `STOP → document issue → explain impact → propose next action → chờ xác nhận`.
+Khi dừng: `STOP → document issue → explain impact → propose next action → wait for approval`.
 
 ## 11. Completion Condition
 
 ```text
 E03 input identity validated
-AND ACF/PACF executed with confirmed parameters
+AND ACF/PACF executed with approved parameters
 AND tables and figure inspected
 AND short and seasonal lags interpreted from actual evidence
 AND one or two provisional candidates recorded
@@ -212,13 +210,13 @@ remaining seasonal-dependence limitation when present
 ```
 
 E04 không chọn final model. E05 phải fit candidates, kiểm tra convergence,
-AIC/BIC, residuals và đánh giá trên sealed test set cùng confirmed baseline.
+AIC/BIC, residuals và đánh giá trên sealed test set cùng approved baseline.
 
-## 13. confirmation gate
+## 13. Approval Gate
 
 ```text
 EXERCISE_04_SPECIFICATION_CREATED=true
 EXERCISE_04_SPECIFICATION_REVIEWED=true
-EXERCISE_04_SPECIFICATION_CONFIRMED=true
+EXERCISE_04_SPECIFICATION_APPROVED=true
 EXERCISE_04_IMPLEMENTATION_AUTHORIZED=true
 ```

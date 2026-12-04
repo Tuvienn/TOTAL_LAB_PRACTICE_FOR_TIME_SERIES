@@ -10,9 +10,9 @@ Dataset: Monthly Retail Sales
 Frequency: Monthly
 Chronological split: approximately 80% train / 20% test
 Model training required: NO
-Specification status: CONFIRMED
+Specification status: APPROVED
 Execution state owner: docs/status/current_status.md
-Execution evidence: docs/logs/exercise_01_execution.md
+Execution evidence: runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
 ## 2. Objective
@@ -70,14 +70,13 @@ ADF and differencing: NOT IN THIS EXERCISE
 
 ```text
 outputs/figures/01_original_time_series.png
-outputs/results/dataset_validation.csv
-outputs/results/train_test_boundary.csv
+notebooks/Practice_2_Exercise.ipynb (E01 validation & split tables)
 ```
 
 Phải có narrative interpretation dựa trên actual checks và plot.
 
 Execution result và trạng thái hoàn thành phải được đọc từ `docs/status/current_status.md`
-và `docs/logs/exercise_01_execution.md`; specification này không tự sở hữu trạng thái runtime.
+và `runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log`; specification này không tự sở hữu trạng thái runtime.
 
 ## 7. Interpretation Questions
 
@@ -111,7 +110,7 @@ Phải dừng nếu source/schema/date/frequency không xác minh được, dupl
 missing interval chưa được giải thích, raw data bị thay đổi, boundary không xác lập
 được, figure không inspect được, hoặc scope/dependency cần mở rộng.
 
-Khi dừng: `STOP → document issue → explain impact → propose next action → chờ xác nhận`.
+Khi dừng: `STOP → document issue → explain impact → propose next action → wait for approval`.
 
 ## 10. Completion Condition
 

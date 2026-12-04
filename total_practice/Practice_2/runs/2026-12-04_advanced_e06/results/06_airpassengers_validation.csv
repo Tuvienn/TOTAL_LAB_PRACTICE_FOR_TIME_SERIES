@@ -1,0 +1,7 @@
+Thuộc tính,Giá trị
+Tổng số quan sát,144
+Khoảng thời gian,1949-01 -> 1960-12
+Tần suất (Frequency),MS
+Giá trị thiếu / Timestamp trùng,0 / 0
+Tập Train (80%),115 quan sát (1949-01 -> 1958-07)
+Tập Test (20% - niêm phong đến bước đánh giá),29 quan sát (1958-08 -> 1960-12)

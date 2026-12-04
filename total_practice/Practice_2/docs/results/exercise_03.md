@@ -1,34 +1,13 @@
-# E03 — Sai phân và kiểm định lại
+# E03 — Biến đổi log và sai phân
 
-## Kết luận chính thức
+Sai phân bậc 1 trên thang đo gốc chưa đủ để đưa chuỗi về trạng thái dừng. Sau biến đổi log và sai phân bậc 1, ADF cho bằng chứng dừng.
 
-Raw first difference chưa đủ bằng chứng stationarity. Sau remediation bằng
-natural logarithm và first difference, ADF cho `p-value = 0.004720`.
+| Chuỗi | ADF statistic | p-value | Kết luận |
+|---|---:|---:|---|
+| Sai phân bậc 1 trên thang gốc | -1.706074 | 0.427986 | Chưa bác bỏ H0 |
+| Log + sai phân bậc 1 | -3.659486 | 0.004720 | Bác bỏ H0 |
 
-```text
-Transformation: natural log
-Regular differencing: first difference
-Selected d: 1
-```
+Vì vậy E04/E05 sử dụng log(train) với d = 1. Thành phần mùa vụ còn lại được kiểm tra riêng.
 
-## Kết quả ADF trên chuỗi log-first-difference
-
-| Chỉ số | Giá trị |
-|---|---:|
-| ADF statistic | -3.659486 |
-| p-value | 0.004720 |
-| Lag sử dụng | 13 |
-| Số observations dùng trong ADF | 148 |
-| Quyết định | Bác bỏ H0 |
-
-## Điểm cần chú ý
-
-Second difference chỉ được giữ làm historical comparison, không phải lựa chọn
-chính thức. E04 phải dùng đúng chuỗi log-first-difference training series.
-
-## Evidence
-
-- <a href="../logs/exercise_03_execution.md" style="color:#1f6feb;">Execution evidence E03</a>
-- <a href="../../outputs/figures/02_first_differenced_series.png" style="color:#1f6feb;">Chuỗi first difference</a>
-- <a href="../../outputs/figures/02_log_first_differenced_series.png" style="color:#1f6feb;">Chuỗi log-first-difference</a>
-- <a href="../../notebooks/Practice_2_Exercise.ipynb" style="color:#1f6feb;">Notebook core</a>
+- [Figure sai phân thang gốc](../../runs/2026-12-04_core_e01_e05/figures/02_first_differenced_series.png)
+- [Figure log + sai phân](../../runs/2026-12-04_core_e01_e05/figures/02_log_first_differenced_series.png)

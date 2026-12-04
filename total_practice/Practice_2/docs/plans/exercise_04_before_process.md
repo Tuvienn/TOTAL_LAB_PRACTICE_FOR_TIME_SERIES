@@ -8,16 +8,16 @@ Exercise ID: EXERCISE_04
 Topic: ACF/PACF and ARIMA Candidate Identification
 Plan type: Exercise Before-Process Plan
 Dataset: Monthly Retail Sales
-Status: CONFIRMED_AND_COMPLETED
+Status: APPROVED
 Implementation authorized: YES
 Upstream handoff: EXERCISE_03_COMPLETED_WITH_LOG_TRANSFORMATION
-Downstream gate: CLOSED_NOT_COMPLETED_E04_VALIDATION
+Downstream gate: OPEN_FOR_E05
 Execution state owner: docs/status/current_status.md
-Execution evidence: docs/logs/exercise_04_execution.md
+Execution evidence: runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
-File này chỉ mô tả kế hoạch chi tiết cho E04. Việc tạo plan không cho phép triển khai
-code, chỉnh notebook, tạo output hoặc mở handoff sang E05 khi chưa có confirmation.
+File này mô tả kế hoạch chi tiết cho E04, đã được Human phê duyệt và triển khai,
+kiểm chứng trong `notebooks/Practice_2_Exercise.ipynb`.
 
 ## 2. Objective
 
@@ -45,12 +45,12 @@ total_practice/Practice_2/docs/plans/project_overview.md
 total_practice/Practice_2/docs/plans/plan_overview.md
 total_practice/Practice_2/docs/exercise_details/exercise_03_differencing_adf_retest.md
 total_practice/Practice_2/docs/plans/exercise_03_before_process.md
-total_practice/Practice_2/docs/logs/exercise_03_execution.md
+total_practice/Practice_2/runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 total_practice/Practice_2/docs/status/current_status.md
 ```
 
 Nếu thiếu tài liệu, upstream evidence hoặc có conflict:
-`STOP → report issue → chờ xử lý xung đột`.
+`STOP → report issue → chờ Human quyết định`.
 
 ## 4. Upstream Input Contract
 
@@ -69,7 +69,7 @@ E03 decision: reject H0
 Stationarity supported: true on transformed training scale
 ```
 
-E04 không được sử dụng `df_diff1` từ `Practice2_latest.ipynb`, full series, raw
+E04 không được sử dụng full series, raw
 first-differenced series hoặc bất kỳ test observation nào.
 
 ## 5. Scientific Parameters
@@ -97,21 +97,14 @@ không tự động xác nhận final model.
 
 ## 6. Files Allowed to Create or Modify
 
-Sau khi plan được xác nhận, E04 chỉ được phép tạo hoặc cập nhật:
+Sau khi plan được Human phê duyệt, E04 chỉ được phép tạo hoặc cập nhật:
 
 ```text
 docs/exercise_details/exercise_04_acf_pacf_arima_candidates.md
 docs/plans/exercise_04_before_process.md
-src/practice_2/analysis/correlation.py
-src/practice_2/analysis/__init__.py
-src/practice_2/visualization/plots.py
-tests/test_exercise_04.py
 notebooks/Practice_2_Exercise.ipynb
 outputs/figures/03_acf_pacf_log_first_differenced.png
-outputs/results/acf_log_first_differenced.csv
-outputs/results/pacf_log_first_differenced.csv
-outputs/results/arima_candidates.csv
-docs/logs/exercise_04_execution.md
+runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 docs/status/current_status.md
 ```
 
@@ -125,16 +118,15 @@ datasets/raw/airline-passengers.csv
 working_rule.md
 AGENTS.md
 .agents/ rules and workflows
-confirmed Practice_2 rule files
+approved Practice_2 rule files
 E01–E03 validated source logic and result files
-historical Practice2_latest.ipynb reference (not present in the current repository)
 E05/E06 implementation or documents
 README.md
 unrelated Practice/Lab files
 ```
 
 Nếu cần sửa ngoài scope:
-`STOP → explain reason and impact → propose scope update → chờ xác nhận`.
+`STOP → explain reason and impact → propose scope update → wait for approval`.
 
 ## 8. Planned Reusable Logic
 
@@ -162,7 +154,7 @@ significant
 
 ### 8.2. Visualization Owner
 
-Mở rộng confirmed visualization owner để tạo một figure gồm:
+Mở rộng approved visualization owner để tạo một figure gồm:
 
 ```text
 left panel: ACF
@@ -179,14 +171,14 @@ Figure phải:
 
 ## 9. Sequential Execution Steps
 
-### Step 1 — Verify Repository and confirmation state
+### Step 1 — Verify Repository and Approval State
 
-Xác minh required documents, E03 completion, E04 plan confirmation và current status.
-Nếu plan chưa được xác nhận thì không triển khai bước tiếp theo.
+Xác minh required documents, E03 completion, E04 plan approval và current status.
+Nếu plan chưa được Human phê duyệt thì không triển khai bước tiếp theo.
 
 ### Step 2 — Verify E03 Handoff
 
-Tái tạo confirmed E03 input bằng reusable source logic và xác minh:
+Tái tạo approved E03 input bằng reusable source logic và xác minh:
 
 ```text
 train observations = 163
@@ -205,16 +197,9 @@ Nếu bất kỳ điều kiện nào không đạt thì STOP.
 Tính ACF/PACF trên đúng `log_first_differenced_training` với configuration đã chốt.
 Không truy cập test values để tính correlation hoặc chọn candidate.
 
-### Step 4 — Save Machine-Readable Results
+### Step 4 — Record ACF/PACF Evidence
 
-Lưu:
-
-```text
-outputs/results/acf_log_first_differenced.csv
-outputs/results/pacf_log_first_differenced.csv
-```
-
-Mỗi output phải chứa lag, correlation, confidence interval và significant flag.
+Ghi nhận bảng giá trị ACF/PACF và significance flags trực tiếp trong `notebooks/Practice_2_Exercise.ipynb`.
 
 ### Step 5 — Create and Inspect Figure
 
@@ -224,7 +209,7 @@ Tạo:
 outputs/figures/03_acf_pacf_log_first_differenced.png
 ```
 
-Inspect actual plot; không viết kết luận từ expected pattern hoặc notebook legacy.
+Inspect actual plot; không viết kết luận từ expected pattern.
 
 ### Step 6 — Interpret Actual Lag Structure
 
@@ -250,40 +235,10 @@ include concise rationale
 remain provisional until E05 fitting and diagnostics
 ```
 
-Lưu bảng:
-
-```text
-outputs/results/arima_candidates.csv
-```
-
-Schema dự kiến:
-
-```text
-candidate
-p
-d
-q
-analysis_scale
-acf_evidence
-pacf_evidence
-status
-```
-
 ### Step 8 — Update Canonical Notebook
 
-Thêm E04 vào `Practice_2_Exercise.ipynb` theo cấu trúc ngắn:
-
-```text
-# Exercise 4 — Phân tích ACF/PACF
-### 1. Input từ E3
-### 2. Biểu đồ ACF/PACF
-### 3. Các lag nổi bật
-### 4. ARIMA candidates
-### 5. Kết luận E04
-```
-
-Notebook chỉ trình bày input metadata ngắn, figure, bảng lag cần thiết, candidate
-table và kết luận ngắn. Không chép theory, rules hoặc plan vào notebook.
+Cập nhật Bài 4 trong `notebooks/Practice_2_Exercise.ipynb` theo cấu trúc ngắn, rõ ràng,
+không phụ thuộc biến ẩn từ kernel trước.
 
 ### Step 9 — Run Validation
 
@@ -304,7 +259,7 @@ Tests tối thiểu:
 [ ] No test timestamp appears in E04 input
 [ ] Empty input is rejected
 [ ] Input containing NaN is rejected
-[ ] Output covers the confirmed lag range
+[ ] Output covers the approved lag range
 [ ] PACF method is ywm
 [ ] Confidence level is 95%
 [ ] Significant flag agrees with the confidence interval
@@ -319,9 +274,8 @@ Tests tối thiểu:
 
 ```text
 outputs/figures/03_acf_pacf_log_first_differenced.png
-outputs/results/acf_log_first_differenced.csv
-outputs/results/pacf_log_first_differenced.csv
-outputs/results/arima_candidates.csv
+notebooks/Practice_2_Exercise.ipynb
+runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
 Required notebook evidence:
@@ -376,7 +330,7 @@ Khi dừng:
 2. Ghi observed và expected behavior.
 3. Ghi evidence và impact.
 4. Đề xuất next action.
-5. Chờ xác nhận.
+5. Chờ Human approval.
 ```
 
 ## 14. Risks and Limitations
@@ -415,17 +369,17 @@ one or two provisional ARIMA candidates
 remaining seasonal-lag limitation when applicable
 ```
 
-## 16. confirmation gate
+## 16. Approval Gate
 
 ```text
 EXERCISE_04_BEFORE_PROCESS_CREATED=true
 EXERCISE_04_BEFORE_PROCESS_REVIEWED=true
-EXERCISE_04_BEFORE_PROCESS_CONFIRMED=true
+EXERCISE_04_BEFORE_PROCESS_APPROVED=true
 EXERCISE_04_IMPLEMENTATION_AUTHORIZED=true
 EXERCISE_04_IMPLEMENTED=true
 EXERCISE_04_VALIDATED=true
 EXERCISE_04_COMPLETED=true
-EXERCISE_05_HANDOFF_OPEN=false
+EXERCISE_05_HANDOFF_OPEN=true
 ```
 
-confirmation is required before any E04 implementation begins.
+E04 implementation has been approved, executed, and validated from a clean kernel.

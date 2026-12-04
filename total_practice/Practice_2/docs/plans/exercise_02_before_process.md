@@ -8,14 +8,14 @@ Exercise ID: EXERCISE_02
 Topic: ADF on Original Series
 Plan type: Exercise Before-Process Plan
 Dataset: Monthly Retail Sales
-Status: CONFIRMED
+Status: APPROVED
 Implementation authorized: YES
 Execution result: COMPLETED
 Execution state owner: docs/status/current_status.md
-Execution evidence: docs/logs/exercise_02_execution.md
+Execution evidence: runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
-Plan và implementation scope của Exercise 2 đã được xác nhận. Mọi lần chạy lại
+Plan và implementation scope của Exercise 2 đã được Human phê duyệt. Mọi lần chạy lại
 phải tiếp tục tuân thủ đúng scope, validation và stop conditions trong file này.
 
 ## 2. Objective
@@ -45,7 +45,7 @@ total_practice/Practice_2/docs/plans/exercise_01_before_process.md
 total_practice/Practice_2/docs/status/current_status.md nếu đã tồn tại
 ```
 
-Nếu thiếu tài liệu, E01 evidence hoặc có conflict: `STOP → report issue → chờ xử lý xung đột`.
+Nếu thiếu tài liệu, E01 evidence hoặc có conflict: `STOP → report issue → chờ Human quyết định`.
 
 ## 4. Input
 
@@ -79,15 +79,15 @@ Không tạo duplicate ADF logic nếu reusable owner tương đương đã tồ
 datasets/raw/a10.csv
 working_rule.md
 .agents/ rules
-confirmed scoped rule files
+approved scoped rule files
 Exercise 1 validated outputs
-confirmed Exercise 1 documents
+approved Exercise 1 documents
 Exercise 3–6 specifications nếu có
 Practice/Lab khác
 unrelated configuration
 ```
 
-Nếu cần sửa ngoài scope: `STOP → explain reason → propose change → chờ xác nhận`.
+Nếu cần sửa ngoài scope: `STOP → explain reason → propose change → wait for approval`.
 
 ## 7. Scientific Parameters
 
@@ -112,7 +112,7 @@ Nếu chưa đủ evidence thì STOP.
 
 ### Step 2 — Verify Repository Context
 
-Xác minh Practice_2 root, active rules, Exercise 2 specification, confirmed plan state và current status.
+Xác minh Practice_2 root, active rules, Exercise 2 specification, approved plan state và current status.
 
 ### Step 3 — Prepare ADF Input
 
@@ -135,11 +135,11 @@ Giải thích H₀ là unit-root hypothesis và không biến “fail to reject�
 
 ### Step 6 — Save and Inspect Output
 
-Lưu actual result tại:
+Lưu hoặc ghi nhận actual result tại:
 
 ```text
-outputs/results/adf_original_series.csv
-outputs/results/adf_original_critical_values.csv
+notebooks/Practice_2_Exercise.ipynb
+runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
 Inspect result table và narrative answer cho ba câu hỏi: H₀, p-value và chuỗi có dừng không.
@@ -173,8 +173,8 @@ Chỉ sau khi output pass validation mới cập nhật current status và execu
 ## 10. Expected Outputs
 
 ```text
-outputs/results/adf_original_series.csv
-outputs/results/adf_original_critical_values.csv
+notebooks/Practice_2_Exercise.ipynb
+runs/2026-11-29_core_e01_e05_reference/Practice_2_Exercise.log
 ```
 
 Required narrative evidence:
@@ -187,7 +187,7 @@ stationary/non-stationary conclusion
 
 ## 11. Stop Conditions
 
-Quy trình phải dừng khi E01 handoff thiếu, test leakage xảy ra, input không phải original
+Agent phải dừng khi E01 handoff thiếu, test leakage xảy ra, input không phải original
 training series, ADF fail, output thiếu statistic/p-value/critical values, parameter cần
 đổi, dependency mới cần thêm hoặc unrelated file cần sửa.
 
@@ -198,7 +198,7 @@ Khi dừng:
 2. Ghi observed và expected behavior.
 3. Ghi evidence và impact.
 4. Đề xuất next action.
-5. Chờ xác nhận.
+5. Chờ Human approval.
 ```
 
 ## 12. Completion Gate
@@ -213,12 +213,12 @@ AND output inspected
 AND no unresolved blocking issue
 ```
 
-## 13. confirmation gate
+## 13. Approval Gate
 
 ```text
 EXERCISE_02_BEFORE_PROCESS_CREATED=true
 EXERCISE_02_BEFORE_PROCESS_REVIEWED=true
-EXERCISE_02_BEFORE_PROCESS_CONFIRMED=true
+EXERCISE_02_BEFORE_PROCESS_APPROVED=true
 EXERCISE_02_IMPLEMENTATION_AUTHORIZED=true
 EXERCISE_02_IMPLEMENTED=true
 EXERCISE_02_VALIDATED=true
@@ -228,9 +228,9 @@ EXERCISE_02_COMPLETED=true
 Actual result và runtime state phải được đọc từ execution log và current status;
 before-process plan không thay thế hai evidence owner này.
 
-## 14. workflow Execution Rule
+## 14. Agent Execution Rule
 
-Sau confirmation:
+Sau approval:
 
 ```text
 one step → execute → run → verify → report → next step

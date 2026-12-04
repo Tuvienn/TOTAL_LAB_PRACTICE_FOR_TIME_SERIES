@@ -1,29 +1,14 @@
-# Dashboard kết quả — Practice 2
+# Kết quả E01–E06
 
-Đây là trang tổng quan để xem nhanh kết quả từng Exercise. Mỗi liên kết mở một
-trang Markdown riêng, trong đó có kết luận, điểm cần chú ý và liên kết tới
-evidence gốc.
+Các ghi chú dưới đây tóm tắt run đã kiểm tra ngày 2026-12-04. Figures, log và model summary được giữ trong thư mục run, không copy lại tại đây.
 
-| Exercise | Chủ đề | Trạng thái | Kết quả |
-|---|---|---|---|
-| <a href="./exercise_01.md" style="color:#1f6feb;">E01</a> | Khám phá và chuẩn bị dữ liệu | Đã kiểm tra | <a href="./exercise_01.md" style="color:#1f6feb;">Mở kết quả</a> |
-| <a href="./exercise_02.md" style="color:#1f6feb;">E02</a> | Kiểm định ADF | Đã kiểm tra | <a href="./exercise_02.md" style="color:#1f6feb;">Mở kết quả</a> |
-| <a href="./exercise_03.md" style="color:#1f6feb;">E03</a> | Sai phân và tính dừng | Đã kiểm tra | <a href="./exercise_03.md" style="color:#1f6feb;">Mở kết quả</a> |
-| <a href="./exercise_04.md" style="color:#1f6feb;">E04</a> | ACF/PACF và candidates | Đã xác nhận | <a href="./exercise_04.md" style="color:#1f6feb;">Mở kết quả</a> |
-| <a href="./exercise_05.md" style="color:#1f6feb;">E05</a> | ARIMA, diagnostics và forecast | Đã xác nhận, có limitation | <a href="./exercise_05.md" style="color:#1f6feb;">Mở kết quả</a> |
-| <a href="./exercise_06.md" style="color:#1f6feb;">E06</a> | SARIMA AirPassengers | Đã xác nhận clean-kernel, holdout 29 tháng | <a href="./exercise_06.md" style="color:#1f6feb;">Mở kết quả</a> |
+- [E01 — Dữ liệu và split](exercise_01.md)
+- [E02 — ADF chuỗi gốc](exercise_02.md)
+- [E03 — Log và sai phân](exercise_03.md)
+- [E04 — ACF/PACF và candidates](exercise_04.md)
+- [E05 — Forecast và diagnostics](exercise_05.md)
+- [E06 — AirPassengers extension](exercise_06.md)
 
-## Quy ước thư mục
+Evidence đầy đủ: [run 2026-12-04_core_e01_e05](../../runs/2026-12-04_core_e01_e05/).
 
-- `docs/results/`: tóm tắt kết quả dễ đọc và các liên kết điều hướng.
-- `docs/logs/`: execution evidence đã diễn giải theo từng Exercise.
-- `outputs/results/`: kết quả máy đọc được như TXT, CSV hoặc JSON.
-- `outputs/figures/`: hình được sinh từ execution.
-- `runs/`: raw runtime log của từng lần chạy.
-
-## Cảnh báo chung
-
-E04 và E05 đã được xác nhận từ clean-kernel run. E05 vẫn ghi rõ limitation về
-residual autocorrelation. E06 cũng đã có clean-kernel execution evidence trên
-holdout 29 tháng; đây là exploratory extension và không thay thế trạng thái của
-core practice.
+E06 có run riêng: [2026-12-04_advanced_e06](../../runs/2026-12-04_advanced_e06/).

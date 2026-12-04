@@ -1,0 +1,6 @@
+Chuỗi kiểm định (Training only),Số quan sát,ADF Statistic,p-value,Critical 5%,Used Lag,Kết luận (α=0.05)
+Train gốc (thang Passengers),115,-0.35688921964045006,0.917051728587593,-2.8906107514600103,13,fail to reject H0
+"Log(Train) gốc (d=0, D=0)",115,-1.5740271016488878,0.4966260517086153,-2.8906107514600103,13,fail to reject H0
+"Log(Train) — Sai phân thường (d=1, D=0)",114,-2.635851427943749,0.08581154650582767,-2.8906107514600103,12,fail to reject H0
+"Log(Train) — Sai phân mùa vụ (d=0, D=1, s=12)",103,-1.9910134640347104,0.2905272297824868,-2.894232085048011,12,fail to reject H0
+"Log(Train) — Sai phân kết hợp (d=1, D=1, s=12)",102,-3.946339834922776,0.0017190796485068668,-2.894232085048011,11,reject H0
